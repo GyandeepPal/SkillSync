@@ -1,0 +1,34 @@
+import React, { useState } from 'react'
+import logo from '../assets/SkillSync.png'
+import './Navbar.css'
+
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  return (
+    <nav>
+      <img src={logo} alt="SkillSync Logo" className="logo" />
+
+      <ul className={menuOpen ? 'nav-links active' : 'nav-links'}>
+        <li>Home</li>
+        <li>Explore</li>
+        <li>Projects</li>
+        <li>About</li>
+      </ul>
+
+      <div className="auth-buttons">
+        <button className="Login">Login</button>
+        <button className="Sign">Sign Up</button>
+      </div>
+
+      <button
+        className="menu-btn"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        ☰
+      </button>
+    </nav>
+  )
+}
+
+export default Navbar

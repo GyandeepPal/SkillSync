@@ -1,0 +1,88 @@
+
+.Hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 65vh;
+    padding: 50px 8%;
+
+    background-color: #121212;
+    color: #FFFFFF;
+}
+.hero-content {
+    width: 50%;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: #d1cd7d;
+    color: #060409;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #a78bfa;
+}
+
+.hero-content h3 {
+    color: #a78bfa;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    color: #FFFFFF;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.Find,
+.Explore {
+    height: 45px;
+    width: 155px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: 600;
+    
+}
+
+.Find {
+    background: transparent;
+    color: white;
+    border: 1px solid #a78bfa;
+}
+
+.Explore {
+    background: #FAFAFA;
+    color: #09090B;
+}
+
+.Find:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-3px);
+}
+
+.Explore:hover {
+    background: #E4E4E7;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    width: 50%;
+    min-height: 300px;
+}

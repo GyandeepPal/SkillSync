@@ -1,0 +1,124 @@
+nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: rgb(14, 17, 20);
+  
+
+
+    font-size: 17px;
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
+    height: 60px;
+}
+.logo {
+    width: 200px;
+    height: 120px;
+    object-fit:contain;
+    font-size: 22px;
+}
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.Login {
+    border: 1px solid grey;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.Sign {
+    background-color: green;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+ul li {
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+}
+
+ul li:hover {
+    color: #8b5cf6;
+    transform: translateY(-1.3px);
+}
+
+.Login,
+.Sign {
+    transition: all 0.4s ease;
+
+
+}
+
+.Login:hover {
+    background-color: #E5C158;
+    color: black;
+    transform: scale(1.05);
+
+}
+
+
+.Sign:hover {
+    background-color: rgb(4, 171, 4);
+    transform: translateY(-2px);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+@media (max-width:768px) {
+    nav {
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgb(14, 17, 20);
+        padding: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+        
+    }
+
+    .auth-buttons {
+        display: none;
+    }
+}

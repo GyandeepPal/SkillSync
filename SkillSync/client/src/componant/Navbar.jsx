@@ -13,12 +13,12 @@ const Navbar = () => {
         <li>Home</li>
         <li>Explore</li>
         <li>Projects</li>
-        <li>About</li>
+        <li>About Us</li>
       </ul>
 
       <div className="auth-buttons">
         <button className="Login">Login</button>
-        <button className="Sign">Sign Up</button>
+        <button className="Sign">Sign in</button>
       </div>
 
       <button

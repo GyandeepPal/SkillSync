@@ -1,79 +1,108 @@
-
 .Hero {
     display: flex;
     justify-content: space-between;
     align-items: center;
     min-height: 65vh;
-    padding: 50px 8%;
-
-    background-color: #121212;
+    padding: 65px 8%;
+    gap: 40px;
     color: #FFFFFF;
+    background-color: #14171D;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(9, 11, 22, 0.88),
+            rgba(8, 10, 19, 0.48)
+        ),
+        url("https://images.unsplash.com/photo-1722573783625-eceb04251036?q=80&w=3132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    width: 84%;
+    margin: 0 auto;
+    border-radius: 16px;
+   
+
 }
+
+/* Hero Content */
+
 .hero-content {
-    width: 50%;
+    width: 60%;
+    max-width: 700px;
+}
+
+.hero-content h1 span {
+    color: #A78BFA;
 }
 
 .hero-badge {
     display: inline-block;
-    background: #d1cd7d;
-    color: #060409;
+    background: rgba(167, 139, 250, 0.18);
+    color: #C4B5FD;
+    border: 1px solid rgba(167, 139, 250, 0.3);
     padding: 8px 15px;
     border-radius: 20px;
-    font-size: 14px;
-    margin-bottom: 20px;
+    font-size: 13px;
+    margin-bottom: 22px;
 }
 
-h1 {
-    font-size: 48px;
+.hero-content h1 {
+    font-size: clamp(34px, 4vw, 52px);
     line-height: 1.2;
-    margin-bottom: 15px;
-}
-
-h1 span {
-    color: #a78bfa;
+    margin-bottom: 18px;
 }
 
 .hero-content h3 {
-    color: #a78bfa;
-    margin-bottom: 15px;
+    color: #A78BFA;
+    font-size: 21px;
+    margin-bottom: 16px;
 }
 
 .hero-content p {
-    color: #FFFFFF;
-    line-height: 1.7;
-    margin-bottom: 25px;
+    color: #E4E4E7;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    max-width: 600px;
 }
+
+/* Buttons */
 
 .hero-buttons {
     display: flex;
     gap: 16px;
+    flex-wrap: wrap;
 }
 
 .Find,
 .Explore {
-    height: 45px;
-    width: 155px;
+    min-height: 46px;
+    min-width: 155px;
+    padding: 10px 18px;
     border-radius: 8px;
-    border: none;
     cursor: pointer;
     transition: 0.3s ease;
     font-weight: 600;
-    
+    font-size: 14px;
 }
 
 .Find {
     background: transparent;
     color: white;
-    border: 1px solid #a78bfa;
+    border: 1px solid #A78BFA;
 }
 
 .Explore {
     background: #FAFAFA;
     color: #09090B;
+    border: 1px solid transparent;
 }
 
 .Find:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(167, 139, 250, 0.15);
     transform: translateY(-3px);
 }
 
@@ -82,7 +111,81 @@ h1 span {
     transform: translateY(-3px);
 }
 
-.hero-image {
-    width: 50%;
-    min-height: 300px;
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .Hero {
+        padding: 55px 6%;
+        gap: 25px;
+    }
+
+    .hero-content {
+        width: 70%;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .Hero {
+        width: 94%;
+        padding: 45px 6%;
+    }
+
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content h3 {
+        font-size: 19px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+    .Hero {
+        padding: 45px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-content h3 {
+        font-size: 17px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .Find,
+    .Explore {
+        width: 100%;
+        max-width: 260px;
+    }
 }

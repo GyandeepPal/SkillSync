@@ -1,0 +1,75 @@
+.Feature {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background-color: #14171D;
+    padding: 50px 8%;
+    gap: 22px;
+}
+
+.SkillSync {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 15px;
+    color: whitesmoke;
+}
+
+.SkillSync h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.SkillSync p {
+    color: #A1A1AA;
+    font-size: 15px;
+}
+.Cards {
+    min-height: 170px;
+    width: 100%;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #232425;
+    border-radius: 12px;
+    color: whitesmoke;
+    transition: 0.3s ease;
+}
+
+.Cards:hover {
+    transform: translateY(-5px);
+    border-color: #9d81f1;
+}
+
+.Cards h4,
+.Cards p,
+.icon {
+    margin: 12px;
+}
+
+.Cards h4 {
+    font-size: 18px;
+}
+
+.Cards p {
+    color: #A1A1AA;
+    line-height: 1.6;
+}
+
+.icon {
+    font-size: 35px;
+    color: #a78bfa;
+}
+
+@media (max-width: 768px) {
+    .Feature {
+        grid-template-columns: 1fr;
+        padding: 35px 6%;
+        gap: 16px;
+    }
+
+    .SkillSync h2 {
+        font-size: 25px;
+    }
+
+    .Cards {
+        min-height: 150px;
+    }
+}

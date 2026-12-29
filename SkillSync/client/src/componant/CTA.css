@@ -1,0 +1,95 @@
+.CTA {
+    background-color: #14171D;
+    padding: 60px 8%;
+    color: whitesmoke;
+}
+
+.CTA-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+       background-color: #232425;
+
+
+    padding: 65px 30px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 18px;
+}
+
+.CTA-content span {
+    color: #C4B5FD;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.CTA-content h2 {
+    font-size: 36px;
+    max-width: 650px;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.CTA-content p {
+    color: #C4C4D0;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 550px;
+    margin-bottom: 28px;
+}
+
+.CTA-btn {
+    background-color: #8B5CF6;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.CTA-btn:hover {
+    background-color: #7C3AED;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 768px) {
+    .CTA {
+        padding: 40px 6%;
+    }
+
+    .CTA-content {
+        padding: 45px 20px;
+    }
+
+    .CTA-content h2 {
+        font-size: 27px;
+    }
+
+    .CTA-content p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .CTA-content h2 {
+        font-size: 23px;
+    }
+
+    .CTA-content span {
+        font-size: 11px;
+    }
+
+    .CTA-btn {
+        width: 100%;
+    }
+}

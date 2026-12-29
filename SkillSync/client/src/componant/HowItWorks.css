@@ -1,0 +1,72 @@
+.HowItWorks {
+    background-color: #14171D;
+    color: whitesmoke;
+    padding: 50px 6%;
+}
+
+.How-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.How-headings {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 22px;
+
+}
+.How-heading h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.How-heading p {
+    color: #A1A1AA;
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.Cardrs83 {
+    min-height: 190px;
+    background-color: #232425;
+    color: whitesmoke;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.Cardrs83 svg {
+    font-size: 35px;
+    color: #a78bfa;
+    margin-bottom: 15px;
+}
+
+.Cardrs83 h3 {
+    margin-bottom: 10px;
+}
+
+.Cardrs83 p {
+    color: #A1A1AA;
+    line-height: 1.6;
+}
+
+.Cardrs83:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+}
+
+@media (max-width: 768px) {
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+
+    .How-heading h2 {
+        font-size: 25px;
+    }
+}

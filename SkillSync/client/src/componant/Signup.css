@@ -1,0 +1,132 @@
+
+.Signup {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+    background-color: #14171D;
+    color: white;
+}
+
+.Signup .signup-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background-color: #232425;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 15px;
+}
+
+.Signup .signup-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.Signup .signup-heading h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.Signup .signup-heading p {
+    color: #A1A1AA;
+    font-size: 13px;
+}
+
+.Signup .signup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.Signup .signup-field label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.Signup .signup-field input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    background: #14171D;
+    color: white;
+    border: 1px solid #3F4148;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+}
+
+.Signup .signup-field input:focus {
+    border-color: #A78BFA;
+}
+
+.Signup .signup-field input::placeholder {
+    color: #777780;
+}
+
+.Signup .signup-password {
+    position: relative;
+}
+
+.Signup .signup-password input {
+    padding-right: 65px;
+}
+
+.Signup .signup-password button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #A78BFA;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.Signup .signup-submit {
+    width: 100%;
+    height: 45px;
+    background: #A78BFA;
+    color: #14171D;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 8px;
+}
+
+.Signup .signup-submit:hover {
+    background: #8B5CF6;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.Signup .signup-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #A1A1AA;
+    font-size: 13px;
+}
+
+.Signup .signup-footer a {
+    color: #A78BFA;
+    text-decoration: none;
+}
+
+.Signup .signup-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .Signup .signup-card {
+        padding: 25px 20px;
+    }
+
+    .Signup .signup-heading h2 {
+        font-size: 24px;
+    }
+}

@@ -1,5 +1,7 @@
+
 import React, { useState } from 'react'
 import logo from '../assets/SkillSync.png'
+import { Link } from 'react-router-dom'
 import './Navbar.css'
 
 const Navbar = () => {
@@ -17,8 +19,13 @@ const Navbar = () => {
       </ul>
 
       <div className="auth-buttons">
-        <button className="Login">Login</button>
-        <button className="Sign">Sign in</button>
+        <Link to="/login" className="nav-login">
+          Login
+        </Link>
+
+        <Link to="/signup" className="nav-sign">
+          Sign Up
+        </Link>
       </div>
 
       <button

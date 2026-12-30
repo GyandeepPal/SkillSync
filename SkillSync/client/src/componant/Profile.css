@@ -1,0 +1,356 @@
+
+.Profile {
+  min-height: 100vh;
+  background: #14171D;
+  color: #FFFFFF;
+  padding: 40px 6%;
+}
+
+.Profile .profile-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.Profile .profile-header {
+  margin-bottom: 30px;
+}
+
+.Profile .profile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #A78BFA;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.Profile .profile-header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.Profile .profile-header p,
+.Profile .profile-section > p {
+  color: #999BA5;
+  font-size: 14px;
+}
+
+.Profile .profile-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.Profile .profile-left,
+.Profile .profile-right {
+  background: #1D2028;
+  border: 1px solid #30333D;
+  border-radius: 16px;
+}
+
+.Profile .profile-left {
+  padding: 30px 20px;
+  text-align: center;
+  position: sticky;
+  top: 25px;
+}
+
+.Profile .profile-avatar {
+  position: relative;
+  width: 110px;
+  margin: 0 auto 18px;
+}
+
+.Profile .avatar-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #30264C;
+  color: #A78BFA;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  border: 3px solid #A78BFA;
+}
+
+.Profile .camera-btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #A78BFA;
+  color: white;
+  cursor: pointer;
+}
+
+.Profile .profile-left h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.Profile .profile-branch {
+  color: #999BA5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.Profile .profile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #173A2B;
+  color: #64DDA0;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.Profile .profile-status span {
+  width: 7px;
+  height: 7px;
+  background: #64DDA0;
+  border-radius: 50%;
+}
+
+.Profile .profile-divider {
+  height: 1px;
+  background: #30333D;
+  margin: 25px 0;
+}
+
+.Profile .profile-info {
+  text-align: left;
+}
+
+.Profile .profile-info p {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #D4D4D8;
+}
+
+.Profile .profile-info span {
+  display: block;
+  color: #999BA5;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.Profile .profile-social {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.Profile .profile-social a {
+  width: 40px;
+  height: 40px;
+  background: #292C36;
+  color: #A78BFA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 19px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.Profile .profile-social a:hover {
+  background: #A78BFA;
+  color: white;
+}
+
+.Profile .profile-right {
+  padding: 28px;
+}
+
+.Profile .profile-section {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #30333D;
+}
+
+.Profile .profile-section h3 {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.Profile .profile-section > p {
+  margin-bottom: 22px;
+}
+
+.Profile .profile-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.Profile .profile-input {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.Profile .profile-input label {
+  color: #D4D4D8;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Profile .profile-input input,
+.Profile .profile-input select,
+.Profile .profile-section textarea,
+.Profile .profile-add input {
+  width: 100%;
+  background: #14171D;
+  border: 1px solid #363945;
+  border-radius: 8px;
+  padding: 13px 14px;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.Profile .profile-input input:focus,
+.Profile .profile-input select:focus,
+.Profile .profile-section textarea:focus,
+.Profile .profile-add input:focus {
+  border-color: #A78BFA;
+}
+
+.Profile .profile-input select option {
+  background: #1D2028;
+}
+
+.Profile .profile-section textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.Profile .profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.Profile .profile-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #30264C;
+  color: #C4B5FD;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.Profile .profile-tag button {
+  background: none;
+  border: none;
+  color: #C4B5FD;
+  cursor: pointer;
+  display: flex;
+}
+
+.Profile .interest-tag {
+  background: #203448;
+  color: #8CC8F5;
+}
+
+.Profile .interest-tag button {
+  color: #8CC8F5;
+}
+
+.Profile .profile-add {
+  display: flex;
+  gap: 10px;
+}
+
+.Profile .profile-add button {
+  border: none;
+  border-radius: 8px;
+  background: #A78BFA;
+  color: white;
+  padding: 0 18px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.Profile .profile-add button:hover,
+.Profile .profile-save button:hover {
+  background: #8B6DE0;
+}
+
+.Profile .profile-save {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.Profile .profile-save button {
+  border: none;
+  background: #A78BFA;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+@media (max-width: 850px) {
+  .Profile .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .Profile .profile-left {
+    position: static;
+  }
+}
+
+@media (max-width: 550px) {
+  .Profile {
+    padding: 25px 5%;
+  }
+
+  .Profile .profile-right {
+    padding: 20px 15px;
+  }
+
+  .Profile .profile-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .Profile .profile-header h1 {
+    font-size: 26px;
+  }
+
+  .Profile .profile-add {
+    flex-direction: column;
+  }
+
+  .Profile .profile-add button {
+    padding: 12px;
+    justify-content: center;
+  }
+}

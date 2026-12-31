@@ -229,7 +229,7 @@ const Dashboard = () => {
                 <section className="dashboard-welcome">
 
                     <div>
-                        <h1>Welcome back, Student! 👋</h1>
+                        <h1>Welcome back, Student!</h1>
                         <p>
                             Ready to collaborate and build something amazing?
                         </p>

@@ -1,16 +1,21 @@
 .Feature {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    background-color: #14171D;
+    background-color: #ffffff;
     padding: 50px 8%;
     gap: 22px;
+    height: 550px;
+    width: full;
+    border: 1px solid;
+    
+    
 }
 
 .SkillSync {
     grid-column: 1 / -1;
     text-align: center;
     margin-bottom: 15px;
-    color: whitesmoke;
+    color: rgb(0, 0, 0);
 }
 
 .SkillSync h2 {
@@ -19,7 +24,7 @@
 }
 
 .SkillSync p {
-    color: #A1A1AA;
+    color: #000000;
     font-size: 15px;
 }
 .Cards {
@@ -29,13 +34,13 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     background-color: #232425;
     border-radius: 12px;
-    color: whitesmoke;
+    color: rgb(255, 251, 251);
     transition: 0.3s ease;
 }
 
 .Cards:hover {
     transform: translateY(-5px);
-    border-color: #9d81f1;
+    border-color: #dcdae3;
 }
 
 .Cards h4,
@@ -49,13 +54,13 @@
 }
 
 .Cards p {
-    color: #A1A1AA;
+    color: #ffffff;
     line-height: 1.6;
 }
 
 .icon {
     font-size: 35px;
-    color: #a78bfa;
+    color: #ffffff;
 }
 
 @media (max-width: 768px) {

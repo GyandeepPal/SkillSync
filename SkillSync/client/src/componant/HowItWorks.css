@@ -1,7 +1,10 @@
 .HowItWorks {
-    background-color: #14171D;
-    color: whitesmoke;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
     padding: 50px 6%;
+    height: 500px;
+    width: full;
+    border: 1px solid;
 }
 
 .How-heading {
@@ -33,8 +36,8 @@
 
 .Cardrs83 {
     min-height: 190px;
-    background-color: #232425;
-    color: whitesmoke;
+    background-color: #000000;
+    color: rgb(255, 255, 255);
     padding: 25px;
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 12px;
@@ -43,7 +46,7 @@
 
 .Cardrs83 svg {
     font-size: 35px;
-    color: #a78bfa;
+    color: #ffffff;
     margin-bottom: 15px;
 }
 

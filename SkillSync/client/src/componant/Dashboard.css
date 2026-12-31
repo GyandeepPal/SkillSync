@@ -6,8 +6,8 @@
 .Dashboard {
     display: flex;
     min-height: 100vh;
-    background: #14171D;
-    color: #FFFFFF;
+    background: #ffffff;
+    color: #000000;
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
 }
@@ -20,7 +20,7 @@
     width: 245px;
     min-width: 245px;
     min-height: 100vh;
-    background: #1B1E25;
+    background: #ffffff;
     padding: 28px 18px;
     display: flex;
     flex-direction: column;
@@ -43,11 +43,11 @@
 }
 
 .Dashboard .dashboard-logo span {
-    color: #A78BFA;
+    color: #000000;
 }
 
 .Dashboard .sidebar-label {
-    color: #777780;
+    color: #000000;
     font-size: 11px;
     font-weight: 600;
     padding: 0 12px;
@@ -73,20 +73,17 @@
     gap: 13px;
     padding: 13px 12px;
     width: 100%;
-    color: #A1A1AA;
+    color: #000000;
     text-decoration: none;
     border-radius: 8px;
 }
 
 .Dashboard .dashboard-nav li:hover,
 .Dashboard .dashboard-nav li.active {
-    background: rgba(167, 139, 250, 0.15);
+    background: rgba(92, 89, 89, 0.15);
 }
 
-.Dashboard .dashboard-nav li:hover a,
-.Dashboard .dashboard-nav li.active a {
-    color: #A78BFA;
-}
+
 
 .Dashboard .sidebar-bottom {
     margin-top: auto;
@@ -94,12 +91,12 @@
     flex-direction: column;
     gap: 20px;
     padding: 12px;
-    color: #A1A1AA;
+    color: #000000;
     font-size: 13px;
 }
 
 .Dashboard .sidebar-bottom a {
-    color: #A78BFA;
+    color: #000000;
     text-decoration: none;
 }
 
@@ -146,7 +143,7 @@
 }
 
 .Dashboard .dashboard-topbar p {
-    color: #A1A1AA;
+    color: #000000;
     font-size: 13px;
     margin-top: 5px;
 }
@@ -155,7 +152,7 @@
     display: flex;
     align-items: center;
     gap: 15px;
-    color: #A1A1AA;
+    color: #000000;
     font-size: 13px;
 }
 
@@ -164,7 +161,7 @@
     height: 36px;
     display: grid;
     place-items: center;
-    background: #A78BFA;
+    background: #ffffff;
     color: #14171D;
     font-weight: 700;
     border-radius: 50%;
@@ -181,7 +178,7 @@
     gap: 20px;
     padding: 28px;
     border-radius: 13px;
-    background: linear-gradient(110deg, #33265D, #222431);
+    background: linear-gradient(110deg, #815c5c, #ffffff);
     margin-bottom: 28px;
 }
 
@@ -191,7 +188,7 @@
 }
 
 .Dashboard .dashboard-welcome p {
-    color: #D4D4D8;
+    color: #d8d8d9;
     font-size: 13px;
 }
 
@@ -203,8 +200,8 @@
     padding: 12px 17px;
     border: none;
     border-radius: 7px;
-    background: #A78BFA;
-    color: #14171D;
+    background: #747377;
+    color: #000000;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -214,8 +211,8 @@
 }
 
 .Dashboard .create-project-btn:hover {
-    background: #8B5CF6;
-    color: white;
+    background: #778cf4;
+    color: rgb(0, 0, 0);
 }
 
 /* ==============================
@@ -230,17 +227,15 @@
 }
 
 .Dashboard .stat-card {
-    background: #23252D;
+    background: #000000;
     border: 1px solid #30323A;
     border-radius: 12px;
     padding: 20px;
     transition: 0.3s;
+    color: white;
 }
 
-.Dashboard .stat-card:hover {
-    transform: translateY(-3px);
-    border-color: #A78BFA;
-}
+
 
 .Dashboard .stat-icon {
     width: 38px;
@@ -299,7 +294,7 @@
 }
 
 .Dashboard .dashboard-section-heading p {
-    color: #A1A1AA;
+    color: #000000;
     font-size: 12px;
     margin-top: 7px;
 }
@@ -310,16 +305,14 @@
     gap: 8px;
     background: transparent;
     border: none;
-    color: #A78BFA;
+    color: #000000;
     cursor: pointer;
     text-decoration: none;
     font-size: 13px;
     white-space: nowrap;
 }
 
-.Dashboard .view-all-btn:hover {
-    color: #C4B5FD;
-}
+
 
 .Dashboard .dashboard-project-grid {
     display: grid;
@@ -328,7 +321,7 @@
 }
 
 .Dashboard .dashboard-project-card {
-    background: #23252D;
+    background: #000000;
     border: 1px solid #30323A;
     padding: 20px;
     border-radius: 12px;
@@ -338,7 +331,7 @@
 
 .Dashboard .dashboard-project-card:hover {
     transform: translateY(-4px);
-    border-color: #A78BFA;
+    /* border-color: #A78BFA; */
 }
 
 .Dashboard .project-card-top {
@@ -346,6 +339,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    
 }
 
 .Dashboard .project-folder {
@@ -353,8 +347,8 @@
     height: 40px;
     display: grid;
     place-items: center;
-    color: #A78BFA;
-    background: #352A52;
+    color: #000000;
+    background: #ffffff;
     border-radius: 9px;
 }
 
@@ -366,10 +360,11 @@
 .Dashboard .dashboard-project-card h3 {
     font-size: 15px;
     margin-bottom: 10px;
+    color: white;
 }
 
 .Dashboard .dashboard-project-card > p {
-    color: #A1A1AA;
+    color: #ffffff;
     font-size: 12px;
     line-height: 1.6;
     min-height: 40px;
@@ -426,13 +421,14 @@
 .Dashboard .dashboard-activity {
     margin-top: 38px;
     padding: 22px;
-    background: #23252D;
+    background: #000000;
     border: 1px solid #30323A;
     border-radius: 12px;
 }
 
 .Dashboard .dashboard-activity h2 {
     margin-bottom: 20px;
+    color: white;
 }
 
 .Dashboard .activity-item {
@@ -441,6 +437,7 @@
     gap: 13px;
     padding: 15px 0;
     border-bottom: 1px solid #393B44;
+    color: white;
 }
 
 .Dashboard .activity-item:last-child {
@@ -462,7 +459,7 @@
 
 .Dashboard .activity-item p,
 .Dashboard .activity-item > span {
-    color: #A1A1AA;
+    color: #ffffff;
     font-size: 11px;
 }
 

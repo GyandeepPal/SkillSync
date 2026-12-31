@@ -40,7 +40,7 @@ function Home() {
       <Feature />
       <HowItWorks />
       <Projects />
-      <CTA />
+      {/* <CTA /> */}
       <Footer />
     </>
   )

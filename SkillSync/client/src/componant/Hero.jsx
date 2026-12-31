@@ -40,6 +40,7 @@ const Hero = () => {
                 
 
         </section>
+        
     )
 }
 

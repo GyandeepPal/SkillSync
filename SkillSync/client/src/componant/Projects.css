@@ -1,9 +1,11 @@
 .Projects {
-    background-color: #14171D;
-    color: whitesmoke;
+    background-color: #ffffff;
+    color: rgb(255, 255, 255);
     padding: 55px 8%;
 }
-
+.Featured-Projects{
+    color: rgb(0, 0, 0);
+}
 .projects-heading {
     text-align: center;
     margin-bottom: 35px;
@@ -15,7 +17,7 @@
 }
 
 .projects-heading p {
-    color: #A1A1AA;
+    color: #000000;
 }
 
 .projects-container {
@@ -25,7 +27,7 @@
 }
 
 .Project-card {
-    background-color: #232425;
+    background-color: #000000;
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 12px;
     overflow: hidden;
@@ -34,7 +36,7 @@
 
 .Project-card:hover {
     transform: translateY(-5px);
-    border-color: #9d81f1;
+    border-color: #343435;
 }
 
 .project-image {
@@ -64,7 +66,7 @@
 }
 
 .project-content p {
-    color: #A1A1AA;
+    color: #ffffff;
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 18px;

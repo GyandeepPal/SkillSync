@@ -6,8 +6,8 @@ import { LuBrainCircuit } from 'react-icons/lu'
 const Feature = () => {
     return (
         <section className="Feature">
-
-            <div className="SkillSync">
+            
+            <div className="SkillSync" >
                 <h2>Why Choose SkillSync?</h2>
                 <p>Everything you need to build your dream team.</p>
             </div>

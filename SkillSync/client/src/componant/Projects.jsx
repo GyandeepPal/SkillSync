@@ -7,7 +7,7 @@ const Projects = () => {
         <section className="Projects">
 
             <div className="projects-heading">
-                <h2>Featured Projects</h2>
+                <h2 className='Featured-Projects'>Featured Projects</h2>
                 <p>Explore amazing projects and find your next collaboration.</p>
             </div>
 

@@ -18,6 +18,8 @@ import {
     updateRequestStatus
 } from '../utils/requestStorage'
 
+import { addProjectMember } from '../utils/projectStorage'
+
 function Requests() {
 
     const [activeTab, setActiveTab] = useState('Received')
@@ -40,8 +42,35 @@ function Requests() {
     ).length
 
     const handleUpdate = (id, status) => {
+
+        const selectedRequest = requests.find(
+            request => String(request.id) === String(id)
+        )
+
+        if (!selectedRequest || selectedRequest.status !== 'Pending') {
+            return
+        }
+
+        // Accept request
+        if (status === 'Accepted') {
+
+            const result = addProjectMember(selectedRequest.projectId)
+
+            if (!result.success) {
+                alert(result.message)
+                return
+            }
+        }
+
         const updatedRequests = updateRequestStatus(id, status)
+
         setRequests(updatedRequests)
+
+        alert(
+            status === 'Accepted'
+                ? 'Request accepted! Team member count updated.'
+                : 'Request rejected.'
+        )
     }
 
     const visibleRequests =
@@ -58,7 +87,6 @@ function Requests() {
     return (
         <div className="Requests">
 
-            {/* Navbar */}
             <header className="requests-navbar">
                 <div className="requests-navbar-inner">
 
@@ -77,7 +105,6 @@ function Requests() {
 
             <main className="requests-container">
 
-                {/* Page Heading */}
                 <div className="requests-heading">
                     <div>
                         <span className="requests-eyebrow">
@@ -92,7 +119,6 @@ function Requests() {
                     </div>
                 </div>
 
-                {/* Statistics */}
                 <section className="requests-stats">
 
                     <div className="request-stat-card">
@@ -101,10 +127,7 @@ function Requests() {
                         </div>
 
                         <p>Received Requests</p>
-
-                        <h2>
-                            {String(receivedRequests.length).padStart(2, '0')}
-                        </h2>
+                        <h2>{String(receivedRequests.length).padStart(2, '0')}</h2>
                     </div>
 
                     <div className="request-stat-card">
@@ -113,10 +136,7 @@ function Requests() {
                         </div>
 
                         <p>Pending Requests</p>
-
-                        <h2>
-                            {String(pendingCount).padStart(2, '0')}
-                        </h2>
+                        <h2>{String(pendingCount).padStart(2, '0')}</h2>
                     </div>
 
                     <div className="request-stat-card">
@@ -125,15 +145,11 @@ function Requests() {
                         </div>
 
                         <p>Accepted Requests</p>
-
-                        <h2>
-                            {String(acceptedCount).padStart(2, '0')}
-                        </h2>
+                        <h2>{String(acceptedCount).padStart(2, '0')}</h2>
                     </div>
 
                 </section>
 
-                {/* Request Content */}
                 <section className="requests-panel">
 
                     <div className="requests-panel-heading">
@@ -143,7 +159,6 @@ function Requests() {
                         </div>
                     </div>
 
-                    {/* Tabs */}
                     <div className="requests-tabs">
 
                         <button
@@ -166,7 +181,6 @@ function Requests() {
 
                     </div>
 
-                    {/* Request List */}
                     <div className="requests-list">
 
                         {visibleRequests.length > 0 ? (

@@ -84,6 +84,8 @@ export const getRequests = () => {
 // Save all requests
 export const saveRequests = (requests) => {
     try {
+        if (!Array.isArray(requests)) return false
+
         localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify(requests)
@@ -110,8 +112,16 @@ export const getJoinRequestStatus = (projectId) => {
     return existingRequest?.status || null
 }
 
-// Add new join request
+// Add or resend join request
 export const addJoinRequest = (project) => {
+    if (!project || !project.id) {
+        return {
+            success: false,
+            status: null,
+            message: 'Invalid project'
+        }
+    }
+
     const requests = getRequests()
 
     const existingRequest = requests.find(
@@ -121,30 +131,60 @@ export const addJoinRequest = (project) => {
             ['Pending', 'Accepted'].includes(request.status)
     )
 
+    // Prevent duplicate active requests
     if (existingRequest) {
         return {
             success: false,
-            status: existingRequest.status
+            status: existingRequest.status,
+            message: 'Request already exists'
         }
     }
 
-    const newRequest = {
-        id: `sent-${Date.now()}`,
-        type: 'sent',
-        name: 'Student',
-        initials: 'ST',
-        college: 'RGPV University',
-        projectId: String(project.id),
-        projectTitle: project.title,
-        skills: ['React', 'JavaScript'],
-        status: 'Pending'
+    // Find previously rejected request
+    const rejectedRequest = requests.find(
+        request =>
+            request.type === 'sent' &&
+            String(request.projectId) === String(project.id) &&
+            request.status === 'Rejected'
+    )
+
+    let updatedRequests
+
+    if (rejectedRequest) {
+        // Resend by updating the rejected request
+        updatedRequests = requests.map(request =>
+            String(request.id) === String(rejectedRequest.id)
+                ? {
+                    ...request,
+                    projectTitle: project.title,
+                    status: 'Pending',
+                    skills: ['React', 'JavaScript']
+                }
+                : request
+        )
+    } else {
+        // Create a new request
+        const newRequest = {
+            id: `sent-${Date.now()}`,
+            type: 'sent',
+            name: 'Student',
+            initials: 'ST',
+            college: 'RGPV University',
+            projectId: String(project.id),
+            projectTitle: project.title,
+            skills: ['React', 'JavaScript'],
+            status: 'Pending'
+        }
+
+        updatedRequests = [...requests, newRequest]
     }
 
-    const saved = saveRequests([...requests, newRequest])
+    const saved = saveRequests(updatedRequests)
 
     return {
         success: saved,
-        status: saved ? 'Pending' : null
+        status: saved ? 'Pending' : null,
+        message: saved ? 'Request sent successfully' : 'Unable to save request'
     }
 }
 
@@ -157,7 +197,9 @@ export const updateRequestStatus = (requestId, status) => {
     const requests = getRequests()
 
     const updatedRequests = requests.map(request =>
-        String(request.id) === String(requestId)
+        String(request.id) === String(requestId) &&
+        request.type === 'received' &&
+        request.status === 'Pending'
             ? { ...request, status }
             : request
     )

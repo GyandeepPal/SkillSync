@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import './Dashboard.css'
 
@@ -22,22 +22,73 @@ const Dashboard = () => {
     const [selectedSkill, setSelectedSkill] = useState('All Skills')
     const [selectedStatus, setSelectedStatus] = useState('All Status')
 
-    const projects = getProjects()
-    const requests = getRequests()
+    // Live data states
+    const [projects, setProjects] = useState(() => getProjects())
+    const [requests, setRequests] = useState(() => getRequests())
 
+    // Refresh data when Dashboard opens or browser regains focus
+    useEffect(() => {
+        const refreshData = () => {
+            setProjects(getProjects())
+            setRequests(getRequests())
+        }
+
+        refreshData()
+
+        window.addEventListener('focus', refreshData)
+
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'visible') {
+                refreshData()
+            }
+        }
+
+        document.addEventListener('visibilitychange', handleVisibilityChange)
+
+        return () => {
+            window.removeEventListener('focus', refreshData)
+            document.removeEventListener(
+                'visibilitychange',
+                handleVisibilityChange
+            )
+        }
+    }, [])
+
+    // My projects
     const myProjects = projects.filter(project => project.isMine)
 
+    // Other users' projects
     const recommendedProjects = projects.filter(
         project => !project.isMine
     )
 
+    // Available teams: not full and not completed
+    const availableProjects = recommendedProjects.filter(project => {
+        const currentMembers = Number(
+            project.currentMembers ?? project.members ?? 1
+        )
+
+        const teamSize = Number(project.teamSize ?? 4)
+
+        return (
+            currentMembers < teamSize &&
+            project.status !== 'Completed'
+        )
+    })
+
+    // Dynamic maximum team size
+    const maxTeamSize = recommendedProjects.length > 0
+        ? Math.max(
+            ...recommendedProjects.map(project =>
+                Number(project.teamSize ?? 4)
+            )
+        )
+        : 0
+
+    // Sent requests
     const sentRequests = requests.filter(
         request => request.type === 'sent'
     )
-
-    const acceptedTeams = sentRequests.filter(
-        request => request.status === 'Accepted'
-    ).length
 
     const skillOptions = [
         ...new Set(
@@ -45,11 +96,16 @@ const Dashboard = () => {
         )
     ]
 
+    // Search and filters
     const filteredProjects = useMemo(() => {
         return recommendedProjects.filter(project => {
             const matchesSearch =
-                (project.title || '').toLowerCase().includes(search.toLowerCase()) ||
-                (project.description || '').toLowerCase().includes(search.toLowerCase())
+                (project.title || '')
+                    .toLowerCase()
+                    .includes(search.toLowerCase()) ||
+                (project.description || '')
+                    .toLowerCase()
+                    .includes(search.toLowerCase())
 
             const matchesSkill =
                 selectedSkill === 'All Skills' ||
@@ -57,11 +113,17 @@ const Dashboard = () => {
 
             const matchesStatus =
                 selectedStatus === 'All Status' ||
-                (project.status || '').toLowerCase() === selectedStatus.toLowerCase()
+                (project.status || '').toLowerCase() ===
+                selectedStatus.toLowerCase()
 
             return matchesSearch && matchesSkill && matchesStatus
         })
-    }, [recommendedProjects, search, selectedSkill, selectedStatus])
+    }, [
+        projects,
+        search,
+        selectedSkill,
+        selectedStatus
+    ])
 
     const handleLogout = () => {
         logoutUser()
@@ -136,12 +198,12 @@ const Dashboard = () => {
 
                     <div className="hero-stats">
                         <div className="hero-stat">
-                            <h2>{recommendedProjects.length}</h2>
+                            <h2>{availableProjects.length}</h2>
                             <span>Available Teams</span>
                         </div>
 
                         <div className="hero-stat">
-                            <h2>4</h2>
+                            <h2>{maxTeamSize}</h2>
                             <span>Max Team Size</span>
                         </div>
                     </div>
@@ -166,6 +228,7 @@ const Dashboard = () => {
                         onChange={e => setSelectedSkill(e.target.value)}
                     >
                         <option>All Skills</option>
+
                         {skillOptions.map(skill => (
                             <option key={skill} value={skill}>
                                 {skill}
@@ -200,9 +263,17 @@ const Dashboard = () => {
 
                     {filteredProjects.length > 0 ? (
                         filteredProjects.map(project => {
-                            const isFull =
-                                Number(project.currentMembers ?? project.members ?? 1) >=
-                                Number(project.teamSize ?? 4)
+                            const currentMembers = Number(
+                                project.currentMembers ??
+                                project.members ??
+                                1
+                            )
+
+                            const teamSize = Number(
+                                project.teamSize ?? 4
+                            )
+
+                            const isFull = currentMembers >= teamSize
 
                             return (
                                 <article
@@ -224,7 +295,8 @@ const Dashboard = () => {
                                     </div>
 
                                     <p className="project-description">
-                                        {project.description || 'Join this project and collaborate with other students.'}
+                                        {project.description ||
+                                            'Join this project and collaborate with other students.'}
                                     </p>
 
                                     <div className="project-skills">
@@ -239,8 +311,7 @@ const Dashboard = () => {
                                         <span className="member-count">
                                             <FaUsers />
                                             Members: <strong>
-                                                {project.currentMembers ?? project.members ?? 1}/
-                                                {project.teamSize ?? 4}
+                                                {currentMembers}/{teamSize}
                                             </strong>
                                         </span>
 
@@ -259,6 +330,7 @@ const Dashboard = () => {
                         <div className="no-projects">
                             <h3>No teams found</h3>
                             <p>Try changing your search or filters.</p>
+
                             <button
                                 onClick={() => {
                                     setSearch('')
@@ -277,7 +349,9 @@ const Dashboard = () => {
                 <section className="my-projects-link">
                     <div>
                         <h3>Your Projects</h3>
-                        <p>You currently have {myProjects.length} projects.</p>
+                        <p>
+                            You currently have {myProjects.length} projects.
+                        </p>
                     </div>
 
                     <Link to="/my-projects">

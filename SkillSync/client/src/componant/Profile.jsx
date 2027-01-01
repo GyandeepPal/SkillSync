@@ -2,18 +2,15 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  FaUser, FaCamera, FaGithub, FaLinkedin,
-  FaPlus, FaTimes, FaSave, FaArrowLeft
+  FaUser, FaGithub, FaLinkedin,
+  FaPlus, FaTimes, FaSave, FaArrowLeft,
+  FaGraduationCap, FaCode, FaClock
 } from 'react-icons/fa'
-import './Profile.css'
 
-import {
-  getProfile,
-  saveProfile
-} from '../utils/profileStorage'
+import './Profile.css'
+import { getProfile, saveProfile } from '../utils/profileStorage'
 
 const Profile = () => {
-
   const [profile, setProfile] = useState(getProfile)
   const [newSkill, setNewSkill] = useState('')
   const [newInterest, setNewInterest] = useState('')
@@ -55,7 +52,6 @@ const Profile = () => {
       ...prev,
       skills: prev.skills.filter((_, i) => i !== index)
     }))
-
     setMessage('')
   }
 
@@ -81,7 +77,6 @@ const Profile = () => {
       ...prev,
       interests: prev.interests.filter((_, i) => i !== index)
     }))
-
     setMessage('')
   }
 
@@ -90,17 +85,26 @@ const Profile = () => {
 
     const success = saveProfile(profile)
 
-    if (success) {
-      setMessage('Profile saved successfully!')
-    } else {
-      setMessage('Unable to save profile. Please try again.')
-    }
+    setMessage(
+      success
+        ? 'Profile saved successfully!'
+        : 'Unable to save profile. Please try again.'
+    )
   }
+
+  const initials = (profile.name || 'Your Name')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(word => word[0])
+    .join('')
+    .toUpperCase()
 
   return (
     <section className="Profile">
       <div className="profile-container">
 
+        {/* HEADER */}
         <div className="profile-header">
           <div>
             <Link to="/dashboard" className="profile-back">
@@ -110,77 +114,108 @@ const Profile = () => {
             <h1>My Profile</h1>
             <p>Manage your personal information and skills.</p>
           </div>
+
+          <div className="profile-header-icon">
+            <FaUser />
+          </div>
         </div>
 
         <form onSubmit={handleSubmit}>
-
           <div className="profile-layout">
 
             {/* LEFT PROFILE CARD */}
-
-            <div className="profile-left">
+            <aside className="profile-left">
 
               <div className="profile-avatar">
                 <div className="avatar-circle">
-                  <FaUser />
+                  {initials || <FaUser />}
                 </div>
-
-                <button type="button" className="camera-btn">
-                  <FaCamera />
-                </button>
               </div>
 
               <h2>{profile.name || 'Your Name'}</h2>
 
               <p className="profile-branch">
-                {profile.branch}
+                {profile.branch || 'Your Branch'}
               </p>
 
               <div className="profile-status">
                 <span></span>
-                {profile.availability}
+                {profile.availability || 'Available'}
               </div>
 
               <div className="profile-divider"></div>
 
               <div className="profile-info">
-                <p><strong>College</strong></p>
-                <span>{profile.college}</span>
+                <div className="profile-info-item">
+                  <FaGraduationCap />
+                  <div>
+                    <small>College</small>
+                    <strong>{profile.college || 'Not added'}</strong>
+                  </div>
+                </div>
 
-                <p><strong>Semester</strong></p>
-                <span>{profile.semester}</span>
+                <div className="profile-info-item">
+                  <FaCode />
+                  <div>
+                    <small>Branch</small>
+                    <strong>{profile.branch || 'Not added'}</strong>
+                  </div>
+                </div>
+
+                <div className="profile-info-item">
+                  <FaClock />
+                  <div>
+                    <small>Semester</small>
+                    <strong>{profile.semester || 'Not added'}</strong>
+                  </div>
+                </div>
               </div>
+
+              <div className="profile-divider"></div>
+
+              <h4 className="profile-social-heading">Social Profiles</h4>
 
               <div className="profile-social">
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <FaGithub />
-                </a>
+                {profile.github && (
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub"
+                  >
+                    <FaGithub />
+                  </a>
+                )}
 
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <FaLinkedin />
-                </a>
+                {profile.linkedin && (
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                  >
+                    <FaLinkedin />
+                  </a>
+                )}
+
+                {!profile.github && !profile.linkedin && (
+                  <span className="profile-no-social">
+                    No social links added
+                  </span>
+                )}
               </div>
 
-            </div>
+            </aside>
 
-            {/* RIGHT PROFILE FORM */}
-
+            {/* RIGHT FORM */}
             <div className="profile-right">
 
               {/* PERSONAL INFORMATION */}
-
               <div className="profile-section">
-
-                <h3>Personal Information</h3>
-                <p>Update your basic details.</p>
+                <div className="profile-section-heading">
+                  <h3>Personal Information</h3>
+                  <p>Update your basic details.</p>
+                </div>
 
                 <div className="profile-fields">
 
@@ -189,7 +224,7 @@ const Profile = () => {
                     <input
                       type="text"
                       name="name"
-                      value={profile.name}
+                      value={profile.name || ''}
                       onChange={handleChange}
                       placeholder="Enter your name"
                       required
@@ -201,7 +236,7 @@ const Profile = () => {
                     <input
                       type="email"
                       name="email"
-                      value={profile.email}
+                      value={profile.email || ''}
                       onChange={handleChange}
                       placeholder="Enter your email"
                       required
@@ -213,7 +248,7 @@ const Profile = () => {
                     <input
                       type="text"
                       name="college"
-                      value={profile.college}
+                      value={profile.college || ''}
                       onChange={handleChange}
                       placeholder="Enter college name"
                     />
@@ -224,7 +259,7 @@ const Profile = () => {
                     <input
                       type="text"
                       name="branch"
-                      value={profile.branch}
+                      value={profile.branch || ''}
                       onChange={handleChange}
                       placeholder="Enter your branch"
                     />
@@ -232,12 +267,12 @@ const Profile = () => {
 
                   <div className="profile-input">
                     <label>Semester</label>
-
                     <select
                       name="semester"
-                      value={profile.semester}
+                      value={profile.semester || ''}
                       onChange={handleChange}
                     >
+                      <option value="">Select Semester</option>
                       {Array.from({ length: 8 }, (_, i) => {
                         const suffix = ['st', 'nd', 'rd'][i] || 'th'
                         const value = `${i + 1}${suffix} Semester`
@@ -253,10 +288,9 @@ const Profile = () => {
 
                   <div className="profile-input">
                     <label>Availability</label>
-
                     <select
                       name="availability"
-                      value={profile.availability}
+                      value={profile.availability || 'Available'}
                       onChange={handleChange}
                     >
                       <option>Available</option>
@@ -269,48 +303,50 @@ const Profile = () => {
               </div>
 
               {/* ABOUT ME */}
-
               <div className="profile-section">
-
-                <h3>About Me</h3>
-                <p>Tell other students about yourself.</p>
+                <div className="profile-section-heading">
+                  <h3>About Me</h3>
+                  <p>Tell other students about yourself.</p>
+                </div>
 
                 <textarea
                   name="bio"
-                  value={profile.bio}
+                  value={profile.bio || ''}
                   onChange={handleChange}
                   placeholder="Write something about yourself..."
                   rows="4"
                 />
-
               </div>
 
               {/* SKILLS */}
-
               <div className="profile-section">
-
-                <h3>My Skills</h3>
-                <p>Add the technologies and skills you know.</p>
+                <div className="profile-section-heading">
+                  <h3>My Skills</h3>
+                  <p>Add the technologies and skills you know.</p>
+                </div>
 
                 <div className="profile-tags">
-
                   {skills.map((skill, index) => (
                     <span className="profile-tag" key={`${skill}-${index}`}>
                       {skill}
-
                       <button
                         type="button"
                         onClick={() => removeSkill(index)}
+                        aria-label={`Remove ${skill}`}
                       >
                         <FaTimes />
                       </button>
                     </span>
                   ))}
 
+                  {skills.length === 0 && (
+                    <span className="profile-empty-tag">
+                      No skills added yet
+                    </span>
+                  )}
                 </div>
 
                 <div className="profile-add">
-
                   <input
                     value={newSkill}
                     onChange={e => setNewSkill(e.target.value)}
@@ -324,41 +360,43 @@ const Profile = () => {
                   />
 
                   <button type="button" onClick={addSkill}>
-                    <FaPlus /> Add
+                    <FaPlus /> Add Skill
                   </button>
-
                 </div>
               </div>
 
               {/* INTERESTS */}
-
               <div className="profile-section">
-
-                <h3>Interests</h3>
-                <p>What are you interested in?</p>
+                <div className="profile-section-heading">
+                  <h3>Interests</h3>
+                  <p>What are you interested in?</p>
+                </div>
 
                 <div className="profile-tags">
-
                   {interests.map((interest, index) => (
                     <span
                       className="profile-tag interest-tag"
                       key={`${interest}-${index}`}
                     >
                       {interest}
-
                       <button
                         type="button"
                         onClick={() => removeInterest(index)}
+                        aria-label={`Remove ${interest}`}
                       >
                         <FaTimes />
                       </button>
                     </span>
                   ))}
 
+                  {interests.length === 0 && (
+                    <span className="profile-empty-tag">
+                      No interests added yet
+                    </span>
+                  )}
                 </div>
 
                 <div className="profile-add">
-
                   <input
                     value={newInterest}
                     onChange={e => setNewInterest(e.target.value)}
@@ -372,56 +410,49 @@ const Profile = () => {
                   />
 
                   <button type="button" onClick={addInterest}>
-                    <FaPlus /> Add
+                    <FaPlus /> Add Interest
                   </button>
-
                 </div>
               </div>
 
               {/* SOCIAL LINKS */}
-
               <div className="profile-section">
+                <div className="profile-section-heading">
+                  <h3>Social Links</h3>
+                  <p>Connect your developer profiles.</p>
+                </div>
 
-                <h3>Social Links</h3>
-                <p>Connect your developer profiles.</p>
-
-                <div className="profile-input">
+                <div className="profile-input social-input">
                   <label><FaGithub /> GitHub URL</label>
-
                   <input
                     type="url"
                     name="github"
-                    value={profile.github}
+                    value={profile.github || ''}
                     onChange={handleChange}
                     placeholder="https://github.com/username"
                   />
                 </div>
 
-                <div className="profile-input">
+                <div className="profile-input social-input">
                   <label><FaLinkedin /> LinkedIn URL</label>
-
                   <input
                     type="url"
                     name="linkedin"
-                    value={profile.linkedin}
+                    value={profile.linkedin || ''}
                     onChange={handleChange}
                     placeholder="https://linkedin.com/in/username"
                   />
                 </div>
-
               </div>
 
-              {/* SAVE BUTTON */}
-
+              {/* SAVE */}
               <div className="profile-save">
-
                 {message && (
-                  <p
-                    style={{
-                      color: message.includes('successfully') ? 'green' : 'red',
-                      marginBottom: '12px'
-                    }}
-                  >
+                  <p className={
+                    message.includes('successfully')
+                      ? 'profile-success'
+                      : 'profile-error'
+                  }>
                     {message}
                   </p>
                 )}
@@ -429,7 +460,6 @@ const Profile = () => {
                 <button type="submit">
                   <FaSave /> Save Changes
                 </button>
-
               </div>
 
             </div>

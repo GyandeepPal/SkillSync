@@ -100,13 +100,14 @@ const defaultProjects = [
     }
 ]
 
-// Get all projects
+// GET ALL PROJECTS
 export const getProjects = () => {
     try {
         const storedProjects = localStorage.getItem(STORAGE_KEY)
 
-        if (storedProjects) {
-            return JSON.parse(storedProjects)
+        if (storedProjects !== null) {
+            const parsedProjects = JSON.parse(storedProjects)
+            return Array.isArray(parsedProjects) ? parsedProjects : defaultProjects
         }
 
         localStorage.setItem(
@@ -115,50 +116,145 @@ export const getProjects = () => {
         )
 
         return defaultProjects
+
     } catch (error) {
         console.error('Error loading projects:', error)
         return defaultProjects
     }
 }
 
-// Save projects
+// SAVE PROJECTS
 export const saveProjects = (projects) => {
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(projects)
-    )
-}
+    try {
+        if (!Array.isArray(projects)) return false
 
-// Add new project
-export const addProject = (projectData) => {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(projects)
+        )
+
+        return true
+
+    } catch (error) {
+        console.error('Error saving projects:', error)
+        return false
+    }
+}
+// INCREASE PROJECT MEMBER COUNT
+export const addProjectMember = (projectId) => {
     const projects = getProjects()
 
-    const newProject = {
-        id: `project-${Date.now()}`,
-        title: projectData.title.trim(),
-        description: projectData.description.trim(),
-        category: projectData.category,
-        skills: projectData.skills
-            .split(',')
-            .map(skill => skill.trim())
-            .filter(Boolean),
-        members: 1,
-        currentMembers: 1,
-        teamSize: Number(projectData.teamSize),
-        duration: projectData.duration || 'Not specified',
-        availability: projectData.availability || 'Flexible',
-        initials: projectData.title
-            .trim()
-            .split(/\s+/)
-            .slice(0, 2)
-            .map(word => word[0].toUpperCase())
-            .join(''),
-        role: 'Creator',
-        status: 'Active',
-        isMine: true
+    const projectIndex = projects.findIndex(
+        project => String(project.id) === String(projectId)
+    )
+
+    if (projectIndex === -1) {
+        return { success: false, message: 'Project not found' }
     }
 
-    saveProjects([newProject, ...projects])
+    const project = projects[projectIndex]
 
-    return newProject
+    const currentMembers = Number(
+        project.currentMembers ?? project.members ?? 1
+    )
+
+    const teamSize = Number(project.teamSize) || 1
+
+    if (currentMembers >= teamSize) {
+        return { success: false, message: 'Team is already full' }
+    }
+
+    const updatedProjects = projects.map(item =>
+        String(item.id) === String(projectId)
+            ? {
+                ...item,
+                currentMembers: currentMembers + 1
+            }
+            : item
+    )
+
+    const saved = saveProjects(updatedProjects)
+
+    return {
+        success: saved,
+        message: saved ? 'Member added successfully' : 'Unable to update project'
+    }
+}
+// ADD NEW PROJECT
+export const addProject = (projectData) => {
+    try {
+        if (!projectData) return null
+
+        const title = projectData.title?.trim()
+        const description = projectData.description?.trim()
+        const skillsInput = projectData.skills?.trim()
+
+        if (!title || !description || !skillsInput || !projectData.category) {
+            return null
+        }
+
+        const skills = [
+            ...new Set(
+                skillsInput
+                    .split(',')
+                    .map(skill => skill.trim())
+                    .filter(Boolean)
+            )
+        ]
+
+        if (skills.length === 0) return null
+
+        const projects = getProjects()
+
+        const initials = title
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(word => word.charAt(0).toUpperCase())
+            .join('')
+
+        const newProject = {
+            id: `project-${Date.now()}`,
+            title,
+            description,
+            category: projectData.category,
+            skills,
+            members: 1,
+            currentMembers: 1,
+            teamSize: Number(projectData.teamSize) || 3,
+            duration: projectData.duration || 'Not specified',
+            availability: projectData.availability || 'Flexible',
+            initials,
+            role: 'Creator',
+            status: 'Active',
+            isMine: true
+        }
+
+        const updatedProjects = [newProject, ...projects]
+
+        const saved = saveProjects(updatedProjects)
+
+        return saved ? newProject : null
+
+    } catch (error) {
+        console.error('Error creating project:', error)
+        return null
+    }
+}
+
+// GET PROJECT BY ID
+export const getProjectById = (id) => {
+    return getProjects().find(
+        project => String(project.id) === String(id)
+    ) || null
+}
+
+// DELETE PROJECT
+export const deleteProject = (id) => {
+    const projects = getProjects()
+
+    const updatedProjects = projects.filter(
+        project => String(project.id) !== String(id)
+    )
+
+    return saveProjects(updatedProjects)
 }

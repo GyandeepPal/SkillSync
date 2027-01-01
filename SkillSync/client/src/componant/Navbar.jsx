@@ -1,29 +1,42 @@
 
 import React, { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import logo from '../assets/SkillSync.png'
-import { Link } from 'react-router-dom'
 import './Navbar.css'
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <nav>
-      <img src={logo} alt="SkillSync Logo" className="logo" />
+    <nav className="navbar">
+      <Link to="/" className="navbar-logo" onClick={closeMenu}>
+        <img src={logo} alt="SkillSync Logo" className="logo" />
+      </Link>
 
-      <ul className={menuOpen ? 'nav-links active' : 'nav-links'}>
-        <li>Home</li>
-        <li>Explore</li>
-        <li>Projects</li>
-        <li>About Us</li>
+      <ul className={`nav-links ${menuOpen ? 'active' : ''}`}>
+        <li>
+          <Link to="/" onClick={closeMenu}>Home</Link>
+        </li>
+        <li>
+          <Link to="/explore" onClick={closeMenu}>Explore</Link>
+        </li>
+        <li>
+          <Link to="/#projects" onClick={closeMenu}>Projects</Link>
+        </li>
+        <li>
+          <Link to="/#about" onClick={closeMenu}>About Us</Link>
+        </li>
       </ul>
 
       <div className="auth-buttons">
-        <Link to="/login" className="nav-login">
+        <Link to="/login" className="nav-login" onClick={closeMenu}>
           Login
         </Link>
 
-        <Link to="/signup" className="nav-sign">
+        <Link to="/signup" className="nav-sign" onClick={closeMenu}>
           Sign Up
         </Link>
       </div>
@@ -31,8 +44,10 @@ const Navbar = () => {
       <button
         className="menu-btn"
         onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={menuOpen}
       >
-        ☰
+        {menuOpen ? '✕' : '☰'}
       </button>
     </nav>
   )

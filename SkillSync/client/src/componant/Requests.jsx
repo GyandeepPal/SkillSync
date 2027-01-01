@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
+import './Requests.css'
 
 import {
     FaArrowLeft,
@@ -48,246 +49,220 @@ function Requests() {
             ? receivedRequests
             : sentRequests
 
-    const getStatusStyle = (status) => {
-        if (status === 'Accepted') {
-            return 'bg-green-500/10 text-green-400'
-        }
-
-        if (status === 'Rejected') {
-            return 'bg-red-500/10 text-red-400'
-        }
-
-        return 'bg-yellow-500/10 text-yellow-400'
+    const getStatusClass = (status) => {
+        if (status === 'Accepted') return 'status-accepted'
+        if (status === 'Rejected') return 'status-rejected'
+        return 'status-pending'
     }
 
     return (
-        <div className="min-h-screen bg-[#0B0F19] text-white">
+        <div className="Requests">
 
-            {/* Header */}
-            <header className="flex items-center justify-between border-b border-gray-800 px-5 py-5 md:px-12">
+            {/* Navbar */}
+            <header className="requests-navbar">
+                <div className="requests-navbar-inner">
 
-                <Link
-                    to="/dashboard"
-                    className="text-2xl font-bold text-purple-400"
-                >
-                    SkillSync
-                </Link>
+                    <Link to="/dashboard" className="requests-brand">
+                        <span className="requests-brand-icon">SS</span>
+                        SkillSync
+                    </Link>
 
-                <Link
-                    to="/dashboard"
-                    className="flex items-center gap-2 text-sm text-gray-400 transition hover:text-purple-400"
-                >
-                    <FaArrowLeft /> Dashboard
-                </Link>
+                    <Link to="/dashboard" className="requests-back-link">
+                        <FaArrowLeft />
+                        Dashboard
+                    </Link>
 
+                </div>
             </header>
 
-            <main className="mx-auto max-w-7xl px-5 py-10 md:px-10">
+            <main className="requests-container">
 
-                {/* Heading */}
-                <div className="mb-8">
+                {/* Page Heading */}
+                <div className="requests-heading">
+                    <div>
+                        <span className="requests-eyebrow">
+                            YOUR WORKSPACE
+                        </span>
 
-                    <h1 className="text-3xl font-bold md:text-4xl">
-                        Team Collaboration
-                    </h1>
+                        <h1>Team Collaboration</h1>
 
-                    <p className="mt-3 text-gray-400">
-                        Manage your project invitations and collaboration requests.
-                    </p>
-
+                        <p>
+                            Manage your project invitations and collaboration requests.
+                        </p>
+                    </div>
                 </div>
 
                 {/* Statistics */}
-                <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <section className="requests-stats">
 
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] p-6">
-                        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
+                    <div className="request-stat-card">
+                        <div className="request-stat-icon icon-blue">
                             <FaEnvelope />
                         </div>
 
-                        <p className="text-sm text-gray-400">
-                            Received Requests
-                        </p>
+                        <p>Received Requests</p>
 
-                        <h2 className="mt-2 text-3xl font-bold">
-                            {receivedRequests.length.toString().padStart(2, '0')}
+                        <h2>
+                            {String(receivedRequests.length).padStart(2, '0')}
                         </h2>
                     </div>
 
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] p-6">
-                        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-yellow-500/10 text-yellow-400">
+                    <div className="request-stat-card">
+                        <div className="request-stat-icon icon-orange">
                             <FaClock />
                         </div>
 
-                        <p className="text-sm text-gray-400">
-                            Pending Requests
-                        </p>
+                        <p>Pending Requests</p>
 
-                        <h2 className="mt-2 text-3xl font-bold">
-                            {pendingCount.toString().padStart(2, '0')}
+                        <h2>
+                            {String(pendingCount).padStart(2, '0')}
                         </h2>
                     </div>
 
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] p-6">
-                        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-green-500/10 text-green-400">
+                    <div className="request-stat-card">
+                        <div className="request-stat-icon icon-green">
                             <FaCheck />
                         </div>
 
-                        <p className="text-sm text-gray-400">
-                            Accepted Requests
-                        </p>
+                        <p>Accepted Requests</p>
 
-                        <h2 className="mt-2 text-3xl font-bold">
-                            {acceptedCount.toString().padStart(2, '0')}
+                        <h2>
+                            {String(acceptedCount).padStart(2, '0')}
                         </h2>
                     </div>
 
-                </div>
+                </section>
 
-                {/* Request Section */}
-                <section className="rounded-2xl border border-gray-800 bg-[#141A29] p-5 md:p-7">
+                {/* Request Content */}
+                <section className="requests-panel">
+
+                    <div className="requests-panel-heading">
+                        <div>
+                            <h2>Your Requests</h2>
+                            <p>Track and manage your team collaborations.</p>
+                        </div>
+                    </div>
 
                     {/* Tabs */}
-                    <div className="mb-7 flex gap-6 border-b border-gray-800">
+                    <div className="requests-tabs">
 
                         <button
+                            className={activeTab === 'Received' ? 'active' : ''}
                             onClick={() => setActiveTab('Received')}
-                            className={`border-b-2 pb-4 text-sm font-semibold transition ${
-                                activeTab === 'Received'
-                                    ? 'border-purple-500 text-purple-400'
-                                    : 'border-transparent text-gray-400 hover:text-white'
-                            }`}
                         >
-                            Received ({receivedRequests.length})
+                            <FaEnvelope />
+                            Received
+                            <span>{receivedRequests.length}</span>
                         </button>
 
                         <button
+                            className={activeTab === 'Sent' ? 'active' : ''}
                             onClick={() => setActiveTab('Sent')}
-                            className={`border-b-2 pb-4 text-sm font-semibold transition ${
-                                activeTab === 'Sent'
-                                    ? 'border-purple-500 text-purple-400'
-                                    : 'border-transparent text-gray-400 hover:text-white'
-                            }`}
                         >
-                            Sent ({sentRequests.length})
+                            <FaPaperPlane />
+                            Sent
+                            <span>{sentRequests.length}</span>
                         </button>
 
                     </div>
 
-                    {/* Request Cards */}
-                    <div className="space-y-5">
+                    {/* Request List */}
+                    <div className="requests-list">
 
                         {visibleRequests.length > 0 ? (
 
                             visibleRequests.map(request => (
 
-                                <div
+                                <article
+                                    className="request-card"
                                     key={request.id}
-                                    className="rounded-xl border border-gray-800 bg-[#0B0F19] p-5 transition hover:border-purple-500/40"
                                 >
 
-                                    <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+                                    <div className="request-user-info">
 
-                                        {/* User Info */}
-                                        <div className="flex items-start gap-4">
-
-                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-purple-600 font-bold">
-                                                {request.initials}
-                                            </div>
-
-                                            <div>
-
-                                                <h3 className="font-semibold">
-                                                    {request.name}
-                                                </h3>
-
-                                                <p className="mt-1 text-sm text-gray-400">
-                                                    {request.college}
-                                                </p>
-
-                                                <p className="mt-3 text-sm text-gray-300">
-                                                    Project: {request.projectTitle}
-                                                </p>
-
-                                                <div className="mt-3 flex flex-wrap gap-2">
-
-                                                    {request.skills.map(skill => (
-                                                        <span
-                                                            key={skill}
-                                                            className="rounded-md bg-purple-500/10 px-3 py-1 text-xs text-purple-300"
-                                                        >
-                                                            {skill}
-                                                        </span>
-                                                    ))}
-
-                                                </div>
-
-                                            </div>
-
+                                        <div className="request-avatar">
+                                            {request.initials || request.name?.charAt(0)}
                                         </div>
 
-                                        {/* Status and Actions */}
-                                        <div className="flex flex-wrap items-center gap-3">
+                                        <div className="request-user-details">
 
-                                            <span
-                                                className={`rounded-full px-4 py-2 text-xs font-semibold ${getStatusStyle(request.status)}`}
-                                            >
-                                                {request.status}
-                                            </span>
+                                            <h3>{request.name}</h3>
 
-                                            {activeTab === 'Received' &&
-                                                request.status === 'Pending' && (
+                                            <p className="request-college">
+                                                {request.college}
+                                            </p>
 
-                                                    <>
-                                                        <button
-                                                            onClick={() => handleUpdate(request.id, 'Accepted')}
-                                                            className="flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold transition hover:bg-green-700"
-                                                        >
-                                                            <FaCheck /> Accept
-                                                        </button>
+                                            <p className="request-project">
+                                                Project:
+                                                <strong> {request.projectTitle}</strong>
+                                            </p>
 
-                                                        <button
-                                                            onClick={() => handleUpdate(request.id, 'Rejected')}
-                                                            className="flex items-center gap-2 rounded-lg bg-red-600/20 px-4 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-600 hover:text-white"
-                                                        >
-                                                            <FaTimes /> Reject
-                                                        </button>
-                                                    </>
-
-                                                )}
+                                            <div className="request-skills">
+                                                {(request.skills || []).map((skill, index) => (
+                                                    <span key={`${skill}-${index}`}>
+                                                        {skill}
+                                                    </span>
+                                                ))}
+                                            </div>
 
                                         </div>
 
                                     </div>
 
-                                </div>
+                                    <div className="request-actions">
+
+                                        <span className={`request-status ${getStatusClass(request.status)}`}>
+                                            {request.status}
+                                        </span>
+
+                                        {activeTab === 'Received' &&
+                                            request.status === 'Pending' && (
+                                                <div className="request-action-buttons">
+
+                                                    <button
+                                                        className="accept-btn"
+                                                        onClick={() => handleUpdate(request.id, 'Accepted')}
+                                                    >
+                                                        <FaCheck />
+                                                        Accept
+                                                    </button>
+
+                                                    <button
+                                                        className="reject-btn"
+                                                        onClick={() => handleUpdate(request.id, 'Rejected')}
+                                                    >
+                                                        <FaTimes />
+                                                        Reject
+                                                    </button>
+
+                                                </div>
+                                            )}
+
+                                    </div>
+
+                                </article>
 
                             ))
 
                         ) : (
 
-                            <div className="py-16 text-center">
+                            <div className="requests-empty">
 
-                                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-purple-500/10 text-2xl text-purple-400">
+                                <div className="empty-request-icon">
                                     {activeTab === 'Received'
                                         ? <FaUsers />
                                         : <FaPaperPlane />}
                                 </div>
 
-                                <h3 className="text-lg font-semibold">
-                                    No {activeTab} Requests
-                                </h3>
+                                <h3>No {activeTab} Requests</h3>
 
-                                <p className="mt-2 text-sm text-gray-400">
+                                <p>
                                     {activeTab === 'Received'
                                         ? 'You have no received requests right now.'
                                         : 'Your sent project requests will appear here.'}
                                 </p>
 
-                                <Link
-                                    to="/explore"
-                                    className="mt-5 inline-block rounded-lg bg-purple-600 px-5 py-3 text-sm font-semibold transition hover:bg-purple-700"
-                                >
+                                <Link to="/explore">
                                     Explore Projects
                                 </Link>
 
@@ -300,7 +275,6 @@ function Requests() {
                 </section>
 
             </main>
-
         </div>
     )
 }

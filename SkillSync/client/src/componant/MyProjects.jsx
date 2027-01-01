@@ -1,10 +1,22 @@
 
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
+import './MyProjects.css'
+
+import {
+    FaFolder,
+    FaPlus,
+    FaUsers,
+    FaArrowRight,
+    FaCheckCircle,
+    FaClock,
+    FaLayerGroup
+} from 'react-icons/fa'
 
 import { getProjects } from '../utils/projectStorage'
 
 function MyProjects() {
+
     const [activeTab, setActiveTab] = useState('All')
     const [projects] = useState(() => getProjects())
 
@@ -27,194 +39,248 @@ function MyProjects() {
         project => project.status === 'Completed'
     ).length
 
-    const statusStyle = {
-        Active: 'bg-green-500/10 text-green-400',
-        Pending: 'bg-yellow-500/10 text-yellow-400',
-        Completed: 'bg-blue-500/10 text-blue-400'
+    const stats = [
+        {
+            title: 'Total Projects',
+            count: myProjects.length,
+            icon: <FaLayerGroup />,
+            color: 'blue'
+        },
+        {
+            title: 'Active Projects',
+            count: activeCount,
+            icon: <FaFolder />,
+            color: 'green'
+        },
+        {
+            title: 'Pending Projects',
+            count: pendingCount,
+            icon: <FaClock />,
+            color: 'orange'
+        },
+        {
+            title: 'Completed Projects',
+            count: completedCount,
+            icon: <FaCheckCircle />,
+            color: 'teal'
+        }
+    ]
+
+    const getStatusClass = status => {
+        if (status === 'Active') return 'my-status-active'
+        if (status === 'Pending') return 'my-status-pending'
+        if (status === 'Completed') return 'my-status-completed'
+        return ''
     }
 
     return (
-        <div className="min-h-screen bg-[#0B0F19] text-white">
+        <div className="MyProjects">
 
             {/* Navbar */}
-            <header className="flex items-center justify-between border-b border-gray-800 px-6 py-5 md:px-12">
-                <Link to="/dashboard" className="text-2xl font-bold text-purple-400">
-                    SkillSync
-                </Link>
+            <header className="my-projects-navbar">
 
-                <div className="flex items-center gap-4">
-                    <Link
-                        to="/dashboard"
-                        className="text-sm text-gray-300 hover:text-purple-400"
-                    >
-                        Dashboard
+                <div className="my-projects-navbar-inner">
+
+                    <Link to="/dashboard" className="my-projects-brand">
+                        <span>SS</span>
+                        SkillSync
                     </Link>
 
-                    <Link
-                        to="/profile"
-                        className="rounded-full bg-purple-600 px-4 py-2 text-sm hover:bg-purple-700"
-                    >
-                        My Profile
-                    </Link>
+                    <nav className="my-projects-nav">
+                        <Link to="/dashboard">Dashboard</Link>
+                        <Link to="/explore">Explore Projects</Link>
+                        <Link to="/profile" className="my-profile-link">
+                            My Profile
+                        </Link>
+                    </nav>
+
                 </div>
+
             </header>
 
-            <main className="mx-auto max-w-7xl px-5 py-10 md:px-10">
+            <main className="my-projects-container">
 
                 {/* Heading */}
-                <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-center">
+                <section className="my-projects-heading">
+
                     <div>
-                        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-purple-400">
-                            Project Workspace
-                        </p>
+                        <span className="my-projects-eyebrow">
+                            PROJECT WORKSPACE
+                        </span>
 
-                        <h1 className="text-3xl font-bold md:text-4xl">
-                            My Projects
-                        </h1>
+                        <h1>My Projects</h1>
 
-                        <p className="mt-2 text-gray-400">
+                        <p>
                             Manage your created and joined projects in one place.
                         </p>
                     </div>
 
                     <Link
                         to="/create-project"
-                        className="w-fit rounded-lg bg-purple-600 px-5 py-3 font-semibold transition hover:bg-purple-700"
+                        className="my-create-btn"
                     >
-                        + Create Project
+                        <FaPlus />
+                        Create Project
                     </Link>
-                </div>
 
-                {/* Stats */}
-                <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                </section>
 
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] p-5">
-                        <p className="text-sm text-gray-400">Total Projects</p>
-                        <h2 className="mt-2 text-3xl font-bold">
-                            {myProjects.length.toString().padStart(2, '0')}
-                        </h2>
-                    </div>
+                {/* Statistics */}
+                <section className="my-projects-stats">
 
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] p-5">
-                        <p className="text-sm text-gray-400">Active Projects</p>
-                        <h2 className="mt-2 text-3xl font-bold text-green-400">
-                            {activeCount.toString().padStart(2, '0')}
-                        </h2>
-                    </div>
+                    {stats.map((stat, index) => (
+                        <div className="my-stat-card" key={index}>
 
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] p-5">
-                        <p className="text-sm text-gray-400">Pending Projects</p>
-                        <h2 className="mt-2 text-3xl font-bold text-yellow-400">
-                            {pendingCount.toString().padStart(2, '0')}
-                        </h2>
-                    </div>
-
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] p-5">
-                        <p className="text-sm text-gray-400">Completed Projects</p>
-                        <h2 className="mt-2 text-3xl font-bold text-blue-400">
-                            {completedCount.toString().padStart(2, '0')}
-                        </h2>
-                    </div>
-
-                </div>
-
-                {/* Tabs */}
-                <div className="mb-6 flex flex-wrap gap-3">
-                    {['All', 'Active', 'Pending', 'Completed'].map(tab => (
-                        <button
-                            key={tab}
-                            onClick={() => setActiveTab(tab)}
-                            className={`rounded-lg px-5 py-2 text-sm font-medium transition ${
-                                activeTab === tab
-                                    ? 'bg-purple-600 text-white'
-                                    : 'border border-gray-700 text-gray-400 hover:border-purple-500 hover:text-white'
-                            }`}
-                        >
-                            {tab}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Project Cards */}
-                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-
-                    {filteredProjects.map(project => (
-                        <div
-                            key={project.id}
-                            className="rounded-xl border border-gray-800 bg-[#141A29] p-6 transition hover:-translate-y-1 hover:border-purple-500"
-                        >
-
-                            <div className="mb-4 flex items-center justify-between gap-3">
-                                <span className="rounded-md bg-purple-500/10 px-3 py-1 text-xs text-purple-400">
-                                    {project.category}
-                                </span>
-
-                                <span className={`rounded-full px-3 py-1 text-xs ${statusStyle[project.status] || 'bg-gray-700 text-gray-300'}`}>
-                                    {project.status}
-                                </span>
+                            <div className={`my-stat-icon ${stat.color}`}>
+                                {stat.icon}
                             </div>
 
-                            <h2 className="mb-3 text-xl font-bold">
-                                {project.title}
+                            <p>{stat.title}</p>
+
+                            <h2>
+                                {String(stat.count).padStart(2, '0')}
                             </h2>
-
-                            <p className="mb-5 min-h-16 text-sm leading-6 text-gray-400">
-                                {project.description}
-                            </p>
-
-                            <div className="mb-5 flex flex-wrap gap-2">
-                                {project.skills.map(skill => (
-                                    <span
-                                        key={skill}
-                                        className="rounded-md bg-gray-800 px-3 py-1 text-xs text-gray-300"
-                                    >
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="mb-5 flex items-center justify-between border-t border-gray-800 pt-4 text-sm text-gray-400">
-                                <span>
-                                    👥 {project.currentMembers || project.members} Members
-                                </span>
-
-                                <span>{project.role}</span>
-                            </div>
-
-                            <div className="flex gap-3">
-                                <Link
-                                    to={`/project/${project.id}`}
-                                    className="flex-1 rounded-lg bg-purple-600 py-2.5 text-center text-sm font-semibold hover:bg-purple-700"
-                                >
-                                    View Project
-                                </Link>
-                            </div>
 
                         </div>
                     ))}
 
-                </div>
+                </section>
 
-                {filteredProjects.length === 0 && (
-                    <div className="rounded-xl border border-gray-800 bg-[#141A29] py-16 text-center">
-                        <h2 className="text-xl font-semibold">
-                            No Projects Found
-                        </h2>
+                {/* Project Section */}
+                <section className="my-projects-section">
 
-                        <p className="mt-2 text-gray-400">
-                            No projects available in this category.
-                        </p>
+                    <div className="my-projects-section-heading">
+                        <div>
+                            <h2>All Projects</h2>
+                            <p>
+                                Keep track of your project progress.
+                            </p>
+                        </div>
 
-                        <Link
-                            to="/create-project"
-                            className="mt-5 inline-block rounded-lg bg-purple-600 px-5 py-3 text-sm font-semibold hover:bg-purple-700"
-                        >
-                            Create Your First Project
-                        </Link>
+                        <span>
+                            {filteredProjects.length} Projects
+                        </span>
                     </div>
-                )}
+
+                    {/* Tabs */}
+                    <div className="my-projects-tabs">
+
+                        {['All', 'Active', 'Pending', 'Completed'].map(tab => (
+                            <button
+                                key={tab}
+                                onClick={() => setActiveTab(tab)}
+                                className={activeTab === tab ? 'active' : ''}
+                            >
+                                {tab}
+
+                                <span>
+                                    {tab === 'All'
+                                        ? myProjects.length
+                                        : myProjects.filter(
+                                            project => project.status === tab
+                                        ).length}
+                                </span>
+                            </button>
+                        ))}
+
+                    </div>
+
+                    {/* Project Cards */}
+                    <div className="my-projects-grid">
+
+                        {filteredProjects.length > 0 ? (
+
+                            filteredProjects.map(project => (
+
+                                <article
+                                    className="my-project-card"
+                                    key={project.id}
+                                >
+
+                                    <div className="my-project-card-top">
+
+                                        <div className="my-project-folder">
+                                            <FaFolder />
+                                        </div>
+
+                                        <span className={`my-project-status ${getStatusClass(project.status)}`}>
+                                            {project.status}
+                                        </span>
+
+                                    </div>
+
+                                    <span className="my-project-category">
+                                        {project.category || 'Student Project'}
+                                    </span>
+
+                                    <h3>{project.title}</h3>
+
+                                    <p className="my-project-description">
+                                        {project.description}
+                                    </p>
+
+                                    <div className="my-project-skills">
+                                        {(project.skills || []).map((skill, index) => (
+                                            <span key={`${skill}-${index}`}>
+                                                {skill}
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    <div className="my-project-meta">
+
+                                        <span>
+                                            <FaUsers />
+                                            {project.currentMembers ?? project.members ?? 1} Members
+                                        </span>
+
+                                        <span>
+                                            {project.role || 'Member'}
+                                        </span>
+
+                                    </div>
+
+                                    <Link
+                                        to={`/project/${project.id}`}
+                                        className="my-view-project-btn"
+                                    >
+                                        View Project
+                                        <FaArrowRight />
+                                    </Link>
+
+                                </article>
+
+                            ))
+
+                        ) : (
+
+                            <div className="my-projects-empty">
+
+                                <div className="my-empty-icon">
+                                    <FaFolder />
+                                </div>
+
+                                <h3>No Projects Found</h3>
+
+                                <p>
+                                    No projects available in this category.
+                                </p>
+
+                                <Link to="/create-project">
+                                    <FaPlus />
+                                    Create Your First Project
+                                </Link>
+
+                            </div>
+
+                        )}
+
+                    </div>
+
+                </section>
 
             </main>
+
         </div>
     )
 }

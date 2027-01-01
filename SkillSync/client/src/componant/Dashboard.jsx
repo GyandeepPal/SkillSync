@@ -1,312 +1,231 @@
 
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import React, { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import './Dashboard.css'
 
-
-import { useNavigate } from 'react-router-dom'
-import { logoutUser } from '../utils/authStorage'
-
 import {
-    FaHome,
-    FaFolder,
-    FaUsers,
-    FaEnvelope,
-    FaCog,
-    FaPlus,
     FaSearch,
-    FaBell,
-    FaCodeBranch,
+    FaPlus,
+    FaUsers,
     FaArrowRight,
-    FaBars,
-    FaTimes
+    FaSignOutAlt
 } from 'react-icons/fa'
 
+import { logoutUser } from '../utils/authStorage'
 import { getProjects } from '../utils/projectStorage'
 import { getRequests } from '../utils/requestStorage'
 
 const Dashboard = () => {
+    const navigate = useNavigate()
 
-    const [menuOpen, setMenuOpen] = useState(false)
+    const [search, setSearch] = useState('')
+    const [selectedSkill, setSelectedSkill] = useState('All Skills')
+    const [selectedStatus, setSelectedStatus] = useState('All Status')
 
-    const closeMenu = () => setMenuOpen(false)
-
-    // Get projects and requests from localStorage
     const projects = getProjects()
     const requests = getRequests()
 
-    // My Projects
-    const myProjects = projects.filter(
-        project => project.isMine
-    )
+    const myProjects = projects.filter(project => project.isMine)
 
-    // Recommended Projects
-    const recommendedProjects = projects
-        .filter(project => !project.isMine)
-        .slice(0, 6)
-
-    // Request Statistics
-    const receivedRequests = requests.filter(
-        request => request.type === 'received'
+    const recommendedProjects = projects.filter(
+        project => !project.isMine
     )
 
     const sentRequests = requests.filter(
         request => request.type === 'sent'
     )
 
-    const pendingRequests = receivedRequests.filter(
-        request => request.status === 'Pending'
-    ).length
-
     const acceptedTeams = sentRequests.filter(
         request => request.status === 'Accepted'
     ).length
 
-    const completedProjects = myProjects.filter(
-        project => project.status === 'Completed'
-    ).length
-
-    const stats = [
-        {
-            title: 'My Projects',
-            count: myProjects.length,
-            icon: <FaFolder />,
-            color: 'purple'
-        },
-        {
-            title: 'My Teams',
-            count: acceptedTeams,
-            icon: <FaUsers />,
-            color: 'blue'
-        },
-        {
-            title: 'Pending Requests',
-            count: pendingRequests,
-            icon: <FaEnvelope />,
-            color: 'green'
-        },
-        {
-            title: 'Completed Projects',
-            count: completedProjects,
-            icon: <FaCodeBranch />,
-            color: 'orange'
-        }
+    const skillOptions = [
+        ...new Set(
+            recommendedProjects.flatMap(project => project.skills || [])
+        )
     ]
 
-    const activities = [
-        {
-            title: 'Welcome to SkillSync!',
-            description: 'Your student workspace is ready.',
-            time: 'Today'
-        },
-        {
-            title: 'Explore new projects',
-            description: 'Find teammates for your next big idea.',
-            time: 'Today'
-        },
-        {
-            title: 'Manage your requests',
-            description: 'Check your collaboration requests.',
-            time: 'Today'
-        }
-    ]
+    const filteredProjects = useMemo(() => {
+        return recommendedProjects.filter(project => {
+            const matchesSearch =
+                (project.title || '').toLowerCase().includes(search.toLowerCase()) ||
+                (project.description || '').toLowerCase().includes(search.toLowerCase())
 
-    const navigate = useNavigate()
+            const matchesSkill =
+                selectedSkill === 'All Skills' ||
+                (project.skills || []).includes(selectedSkill)
+
+            const matchesStatus =
+                selectedStatus === 'All Status' ||
+                (project.status || '').toLowerCase() === selectedStatus.toLowerCase()
+
+            return matchesSearch && matchesSkill && matchesStatus
+        })
+    }, [recommendedProjects, search, selectedSkill, selectedStatus])
 
     const handleLogout = () => {
         logoutUser()
         navigate('/login')
     }
+
     return (
         <div className="Dashboard">
 
-            {/* Mobile Overlay */}
-            {menuOpen && (
-                <div
-                    className="dashboard-overlay"
-                    onClick={closeMenu}
-                />
-            )}
+            {/* Navbar */}
+            <header className="dashboard-navbar">
+                <div className="navbar-container">
 
-            {/* Sidebar */}
-            <aside className={`dashboard-sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
-
-                <div className="dashboard-logo">
-                    <h2>Skill<span>Sync</span></h2>
-
-                    <button
-                        className="sidebar-close"
-                        onClick={closeMenu}
-                        aria-label="Close menu"
-                    >
-                        <FaTimes />
-                    </button>
-                </div>
-
-                <p className="sidebar-label">MENU</p>
-
-                <ul className="dashboard-nav">
-
-                    <li className="active">
-                        <Link to="/dashboard" onClick={closeMenu}>
-                            <FaHome /> Dashboard
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/explore" onClick={closeMenu}>
-                            <FaSearch /> Explore Projects
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/my-projects" onClick={closeMenu}>
-                            <FaFolder /> My Projects
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/my-teams" onClick={closeMenu}>
-                            <FaUsers /> My Teams
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link to="/requests" onClick={closeMenu}>
-                            <FaEnvelope /> Requests
-                        </Link>
-                    </li>
-
-                </ul>
-
-                <div className="sidebar-bottom">
-                    <FaCog /> Settings
-                    <Link to="/" onClick={closeMenu}>
-                        Back to Home
+                    <Link to="/" className="dashboard-brand">
+                        <span className="brand-icon">SS</span>
+                        <span>SkillSync</span>
                     </Link>
-                </div>
-                <button
-                    onClick={handleLogout}
-                    className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
-                >
-                    Logout
-                </button>
 
-            </aside>
+                    <nav className="dashboard-nav">
+                        <Link to="/explore" className="nav-active">
+                            Events & Teams
+                        </Link>
 
-            {/* Main Content */}
-            <main className="dashboard-main">
+                        <Link to="/requests">
+                            My Requests
+                            {sentRequests.length > 0 && (
+                                <span className="request-count">
+                                    {sentRequests.length}
+                                </span>
+                            )}
+                        </Link>
+                    </nav>
 
-                {/* Topbar */}
-                <header className="dashboard-topbar">
-
-                    <div className="dashboard-heading">
-
-                        <button
-                            className="dashboard-menu-btn"
-                            onClick={() => setMenuOpen(!menuOpen)}
-                            aria-label="Toggle menu"
-                        >
-                            {menuOpen ? <FaTimes /> : <FaBars />}
-                        </button>
-
-                        <div>
-                            <h2>Dashboard</h2>
-                            <p>Welcome back to your workspace!</p>
+                    <div className="navbar-actions">
+                        <div className="student-profile">
+                            <div className="student-avatar">S</div>
+                            <div>
+                                <strong>Student</strong>
+                                <span>B.Tech CSE Student</span>
+                            </div>
                         </div>
 
+                        <Link to="/create-project" className="post-team-btn">
+                            <FaPlus /> Post Team
+                        </Link>
+
+                        <button
+                            className="logout-btn"
+                            onClick={handleLogout}
+                        >
+                            <FaSignOutAlt />
+                            <span>Logout</span>
+                        </button>
                     </div>
 
-                    <div className="dashboard-user">
-                        <FaBell />
-                        <div className="user-avatar">G</div>
-                        <span>Student</span>
-                    </div>
+                </div>
+            </header>
 
-                </header>
+            {/* Main */}
+            <main className="dashboard-container">
 
-                {/* Welcome */}
-                <section className="dashboard-welcome">
+                {/* Welcome Banner */}
+                <section className="dashboard-hero">
 
-                    <div>
+                    <div className="hero-content">
                         <h1>Welcome back, Student!</h1>
                         <p>
-                            Ready to collaborate and build something amazing?
+                            Find your perfect teammates, join exciting projects
+                            and build something meaningful together.
                         </p>
                     </div>
 
-                    <Link
-                        to="/create-project"
-                        className="create-project-btn"
-                    >
-                        <FaPlus /> Create Project
-                    </Link>
-
-                </section>
-
-                {/* Statistics */}
-                <section className="dashboard-stats">
-
-                    {stats.map((stat, index) => (
-                        <div className="stat-card" key={index}>
-
-                            <div className={`stat-icon ${stat.color}`}>
-                                {stat.icon}
-                            </div>
-
-                            <p>{stat.title}</p>
-
-                            <h2>
-                                {String(stat.count).padStart(2, '0')}
-                            </h2>
-
-                        </div>
-                    ))}
-
-                </section>
-
-                {/* Recommended Projects */}
-                <section className="dashboard-projects">
-
-                    <div className="dashboard-section-heading">
-
-                        <div>
-                            <h2>Recommended Projects</h2>
-                            <p>
-                                Discover projects that match your interests.
-                            </p>
+                    <div className="hero-stats">
+                        <div className="hero-stat">
+                            <h2>{recommendedProjects.length}</h2>
+                            <span>Available Teams</span>
                         </div>
 
-                        <Link to="/explore" className="view-all-btn">
-                            View All <FaArrowRight />
-                        </Link>
-
+                        <div className="hero-stat">
+                            <h2>4</h2>
+                            <span>Max Team Size</span>
+                        </div>
                     </div>
 
-                    <div className="dashboard-project-grid">
+                </section>
 
-                        {recommendedProjects.length > 0 ? (
+                {/* Filters */}
+                <section className="dashboard-filters">
 
-                            recommendedProjects.map(project => (
+                    <div className="search-box">
+                        <FaSearch />
+                        <input
+                            type="text"
+                            placeholder="Search hackathon or team..."
+                            value={search}
+                            onChange={e => setSearch(e.target.value)}
+                        />
+                    </div>
 
-                                <div
+                    <select
+                        value={selectedSkill}
+                        onChange={e => setSelectedSkill(e.target.value)}
+                    >
+                        <option>All Skills</option>
+                        {skillOptions.map(skill => (
+                            <option key={skill} value={skill}>
+                                {skill}
+                            </option>
+                        ))}
+                    </select>
+
+                    <select
+                        value={selectedStatus}
+                        onChange={e => setSelectedStatus(e.target.value)}
+                    >
+                        <option value="All Status">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </section>
+
+                {/* Project Heading */}
+                <section className="projects-heading">
+                    <div>
+                        <h2>Discover Teams</h2>
+                        <p>Explore projects and find your next team.</p>
+                    </div>
+
+                    <span>{filteredProjects.length} Teams Found</span>
+                </section>
+
+                {/* Project Cards */}
+                <section className="dashboard-project-grid">
+
+                    {filteredProjects.length > 0 ? (
+                        filteredProjects.map(project => {
+                            const isFull =
+                                Number(project.currentMembers ?? project.members ?? 1) >=
+                                Number(project.teamSize ?? 4)
+
+                            return (
+                                <article
                                     className="dashboard-project-card"
                                     key={project.id}
                                 >
 
-                                    <div className="project-card-top">
-
-                                        <div className="project-folder">
-                                            <FaFolder />
+                                    <div className="project-card-header">
+                                        <div>
+                                            <h3>{project.title}</h3>
+                                            <p>
+                                                {project.category || 'Student Project'}
+                                            </p>
                                         </div>
 
-                                        <span>Open Project</span>
-
+                                        <span className={`project-status ${isFull ? 'full' : 'open'}`}>
+                                            {isFull ? 'Team Full' : 'Open to Join'}
+                                        </span>
                                     </div>
 
-                                    <h3>{project.title}</h3>
-
-                                    <p>{project.description}</p>
+                                    <p className="project-description">
+                                        {project.description || 'Join this project and collaborate with other students.'}
+                                    </p>
 
                                     <div className="project-skills">
                                         {(project.skills || []).map((skill, index) => (
@@ -317,66 +236,56 @@ const Dashboard = () => {
                                     </div>
 
                                     <div className="project-card-footer">
-
-                                        <span>
+                                        <span className="member-count">
                                             <FaUsers />
-                                            {' '}
-                                            {project.currentMembers ?? project.members ?? 1}
-                                            {' '}Members
+                                            Members: <strong>
+                                                {project.currentMembers ?? project.members ?? 1}/
+                                                {project.teamSize ?? 4}
+                                            </strong>
                                         </span>
 
-                                        <Link to={`/project/${project.id}`}>
-                                            Explore <FaArrowRight />
+                                        <Link
+                                            to={`/project/${project.id}`}
+                                            className={isFull ? 'roster-btn' : 'join-btn'}
+                                        >
+                                            {isFull ? 'View Details' : 'Request to Join'}
                                         </Link>
-
                                     </div>
 
-                                </div>
+                                </article>
+                            )
+                        })
+                    ) : (
+                        <div className="no-projects">
+                            <h3>No teams found</h3>
+                            <p>Try changing your search or filters.</p>
+                            <button
+                                onClick={() => {
+                                    setSearch('')
+                                    setSelectedSkill('All Skills')
+                                    setSelectedStatus('All Status')
+                                }}
+                            >
+                                Clear Filters
+                            </button>
+                        </div>
+                    )}
 
-                            ))
+                </section>
 
-                        ) : (
-
-                            <div className="empty-projects">
-                                <h3>No recommended projects yet.</h3>
-                                <p>Explore projects and find your next team.</p>
-
-                                <Link to="/explore">
-                                    Explore Projects <FaArrowRight />
-                                </Link>
-                            </div>
-
-                        )}
-
+                {/* My Projects */}
+                <section className="my-projects-link">
+                    <div>
+                        <h3>Your Projects</h3>
+                        <p>You currently have {myProjects.length} projects.</p>
                     </div>
 
+                    <Link to="/my-projects">
+                        View My Projects <FaArrowRight />
+                    </Link>
                 </section>
-
-                {/* Recent Activity */}
-                <section className="dashboard-activity">
-
-                    <h2>Recent Activity</h2>
-
-                    {activities.map((activity, index) => (
-                        <div className="activity-item" key={index}>
-
-                            <div className="activity-dot"></div>
-
-                            <div>
-                                <h4>{activity.title}</h4>
-                                <p>{activity.description}</p>
-                            </div>
-
-                            <span>{activity.time}</span>
-
-                        </div>
-                    ))}
-
-                </section>
-
 
             </main>
-
         </div>
     )
 }

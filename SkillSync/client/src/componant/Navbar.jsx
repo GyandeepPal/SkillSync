@@ -1,27 +1,45 @@
 
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import logo from '../assets/SkillSync.png'
+import { Link, useNavigate } from 'react-router-dom'
+import logo from '../assets/SkillSync Education Logo copy.png'
 import './Navbar.css'
 
-const Navbar = () => {
+const Navbar = ({ onLoginClick }) => {
     const [menuOpen, setMenuOpen] = useState(false)
+    const navigate = useNavigate()
 
-    const closeMenu = () => {
-        setMenuOpen(false)
+    const closeMenu = () => setMenuOpen(false)
+
+    const handleLoginClick = () => {
+        closeMenu()
+        onLoginClick()
+    }
+
+    const handleSectionClick = (id) => {
+        closeMenu()
+
+        if (window.location.pathname !== '/') {
+            navigate('/')
+
+            setTimeout(() => {
+                document.getElementById(id)?.scrollIntoView({
+                    behavior: 'smooth'
+                })
+            }, 300)
+        } else {
+            document.getElementById(id)?.scrollIntoView({
+                behavior: 'smooth'
+            })
+        }
     }
 
     return (
         <nav className="navbar">
-
-            {/* LOGO */}
             <Link to="/" className="navbar-logo" onClick={closeMenu}>
                 <img src={logo} alt="SkillSync Logo" className="logo" />
             </Link>
 
-            {/* NAVIGATION LINKS */}
             <ul className={`nav-links ${menuOpen ? 'active' : ''}`}>
-
                 <li>
                     <Link to="/" onClick={closeMenu}>Home</Link>
                 </li>
@@ -31,33 +49,50 @@ const Navbar = () => {
                 </li>
 
                 <li>
-                    <Link to="/#projects" onClick={closeMenu}>Projects</Link>
+                    <button
+                        className="nav-anchor"
+                        onClick={() => handleSectionClick('projects')}
+                    >
+                        Projects
+                    </button>
                 </li>
 
                 <li>
-                    <Link to="/#about" onClick={closeMenu}>About Us</Link>
+                    <button
+                        className="nav-anchor"
+                        onClick={() => handleSectionClick('about')}
+                    >
+                        About Us
+                    </button>
                 </li>
 
                 <li>
                     <Link to="/requests" onClick={closeMenu}>Requests</Link>
                 </li>
 
+                <li className="mobile-auth">
+                    <button className="mobile-login" onClick={handleLoginClick}>
+                        Login
+                    </button>
+                </li>
+
+                <li className="mobile-auth">
+                    <Link to="/signup" className="mobile-signup" onClick={closeMenu}>
+                        Sign Up
+                    </Link>
+                </li>
             </ul>
 
-            {/* AUTH BUTTONS */}
             <div className="auth-buttons">
-
-                <Link to="/login" className="nav-login" onClick={closeMenu}>
+                <button className="nav-login" onClick={handleLoginClick}>
                     Login
-                </Link>
+                </button>
 
-                <Link to="/signup" className="nav-sign" onClick={closeMenu}>
+                <Link to="/signup" className="nav-sign">
                     Sign Up
                 </Link>
-
             </div>
 
-            {/* MOBILE MENU */}
             <button
                 className="menu-btn"
                 onClick={() => setMenuOpen(prev => !prev)}
@@ -67,7 +102,6 @@ const Navbar = () => {
             >
                 {menuOpen ? '✕' : '☰'}
             </button>
-
         </nav>
     )
 }

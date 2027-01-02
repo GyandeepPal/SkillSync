@@ -1,69 +1,91 @@
 
+/* =====================================
+   SKILLSYNC SIGNUP PAGE
+   White + Navy + Teal Theme
+===================================== */
+
 .Signup {
     min-height: 85vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 45px 20px;
-    background-color: #14171D;
-    color: white;
+    background: #F5F7FA;
+    color: #172033;
+    font-family: Arial, sans-serif;
 }
 
 .Signup .signup-card {
+    position: relative;
     width: 100%;
     max-width: 450px;
-    padding: 30px;
-    background-color: #232425;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 15px;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
+
+/* Heading */
 
 .Signup .signup-heading {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
 .Signup .signup-heading h2 {
+    color: #172033;
     font-size: 27px;
-    margin-bottom: 8px;
+    font-weight: 700;
+    margin-bottom: 9px;
 }
 
 .Signup .signup-heading p {
-    color: #A1A1AA;
+    color: #64748B;
     font-size: 13px;
+    line-height: 1.6;
 }
+
+/* Form Fields */
 
 .Signup .signup-field {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 17px;
 }
 
 .Signup .signup-field label {
+    color: #172033;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .Signup .signup-field input {
     width: 100%;
-    height: 43px;
-    padding: 0 12px;
-    background: #14171D;
-    color: white;
-    border: 1px solid #3F4148;
+    height: 45px;
+    padding: 0 13px;
+    background: #FFFFFF;
+    color: #172033;
+    border: 1px solid #DCE3EB;
     border-radius: 7px;
     outline: none;
-    font-size: 12px;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: 0.2s ease;
 }
 
 .Signup .signup-field input:focus {
-    border-color: #A78BFA;
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
 }
 
 .Signup .signup-field input::placeholder {
-    color: #777780;
+    color: #94A3B8;
 }
+
+/* Password */
 
 .Signup .signup-password {
     position: relative;
@@ -80,40 +102,44 @@
     transform: translateY(-50%);
     background: transparent;
     border: none;
-    color: #A78BFA;
+    color: #0F766E;
     cursor: pointer;
     font-size: 12px;
+    font-weight: 600;
 }
+
+/* Submit Button */
 
 .Signup .signup-submit {
     width: 100%;
-    height: 45px;
-    background: #A78BFA;
-    color: #14171D;
+    height: 46px;
+    background: #0F766E;
+    color: #FFFFFF;
     border: none;
     border-radius: 7px;
     font-weight: 600;
     font-size: 14px;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: 0.2s ease;
     margin-top: 8px;
 }
 
 .Signup .signup-submit:hover {
-    background: #8B5CF6;
-    color: white;
-    transform: translateY(-2px);
+    background: #115E59;
 }
+
+/* Footer */
 
 .Signup .signup-footer {
     text-align: center;
-    margin-top: 20px;
-    color: #A1A1AA;
+    margin-top: 22px;
+    color: #64748B;
     font-size: 13px;
 }
 
 .Signup .signup-footer a {
-    color: #A78BFA;
+    color: #0F766E;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -121,9 +147,15 @@
     text-decoration: underline;
 }
 
+/* Responsive */
+
 @media (max-width: 480px) {
+    .Signup {
+        padding: 25px 15px;
+    }
+
     .Signup .signup-card {
-        padding: 25px 20px;
+        padding: 28px 20px;
     }
 
     .Signup .signup-heading h2 {

@@ -1,5 +1,5 @@
 
-import React from 'react'
+import { useState } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -13,34 +13,46 @@ import Hero from './componant/Hero'
 import Feature from './componant/Feature'
 import HowItWorks from './componant/HowItWorks'
 import Projects from './componant/Projects'
-import CTA from './componant/CTA'
 import Footer from './componant/Footer'
 
 import Login from './componant/Login'
 import Signup from './componant/Signup'
 import Dashboard from './componant/Dashboard'
 import Profile from './componant/Profile'
+
 import Explore from './componant/Explore'
 import CreateProject from './componant/CreateProject'
 import MyProjects from './componant/MyProjects'
 import MyTeams from './componant/MyTeams'
+
+import CTA from './componant/CTA'
 import Requests from './componant/Requests'
 import ProjectDetails from './componant/ProjectDetails'
 
 import { getCurrentUser } from './utils/authStorage'
+import About from './componant/About'
 
 import './index.css'
 
 // Home Page
 function Home() {
+  const [showLogin, setShowLogin] = useState(false)
+
   return (
     <>
-      <Navbar />
+      <Navbar onLoginClick={() => setShowLogin(true)} />
+
       <Hero />
+
+      {showLogin && (
+        <Login onClose={() => setShowLogin(false)} />
+      )}
+
       <Feature />
       <HowItWorks />
       <Projects />
-      {/* <CTA /> */}
+      <About />
+      {/* <CTA/> */}
       <Footer />
     </>
   )

@@ -1,14 +1,10 @@
 
-/* =====================================
-   SKILLSYNC NAVBAR
-   White + Navy + Teal
-   No Gradient | No Purple
-===================================== */
 
 .navbar {
     width: 100%;
-    min-height: 75px;
-    padding: 12px 6%;
+    height: 76px;
+    padding: 0 6%;
+    box-sizing: border-box;
     background: #FFFFFF;
     display: flex;
     align-items: center;
@@ -16,8 +12,9 @@
     position: relative;
     z-index: 1000;
     border-bottom: 1px solid #E5EAF0;
-    gap: 30px;
 }
+
+/* LOGO */
 
 .navbar-logo {
     display: flex;
@@ -28,16 +25,32 @@
 .logo {
     width: 145px;
     height: auto;
+    max-height: 55px;
     object-fit: contain;
+    height: 55px;
 }
+
+/* NAV LINKS */
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 32px;
+    justify-content: center;
+    gap: 30px;
     list-style: none;
     margin: 0;
     padding: 0;
+}
+
+.nav-anchor{
+    cursor: pointer;
+
+}
+
+.nav-links li {
+    list-style: none;
+    white-space: nowrap;
+
 }
 
 .nav-links a {
@@ -45,12 +58,15 @@
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    transition: 0.2s ease;
+    transition: color 0.2s ease;
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
     color: #0F766E;
 }
+
+/* DESKTOP AUTH BUTTONS */
 
 .auth-buttons {
     display: flex;
@@ -61,10 +77,15 @@
 
 .nav-login,
 .nav-sign {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    padding: 10px 17px;
+    box-sizing: border-box;
+    border-radius: 7px;
     text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     transition: 0.2s ease;
 }
@@ -89,66 +110,79 @@
     background: #115E59;
 }
 
+/* MOBILE AUTH HIDDEN ON DESKTOP */
+
+.mobile-auth {
+    display: none;
+}
+
+/* MENU BUTTON */
+
 .menu-btn {
     display: none;
     background: transparent;
     border: none;
     color: #172033;
-    font-size: 26px;
+    font-size: 25px;
     cursor: pointer;
+    padding: 5px;
 }
 
 /* TABLET */
 
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
     .navbar {
-        padding: 12px 4%;
-        gap: 15px;
+        padding: 0 4%;
     }
 
     .nav-links {
-        gap: 18px;
+        gap: 19px;
+    }
+
+    .logo {
+        width: 125px;
     }
 
     .nav-links a {
         font-size: 13px;
     }
 
-    .logo {
-        width: 120px;
-    }
-
     .nav-login,
     .nav-sign {
-        padding: 9px 14px;
-        font-size: 13px;
+        padding: 9px 13px;
     }
 }
 
 /* MOBILE */
 
-@media (max-width: 650px) {
+@media (max-width: 750px) {
     .navbar {
-        min-height: 68px;
-        padding: 12px 5%;
-        justify-content: space-between;
+        height: 70px;
+        padding: 0 5%;
     }
 
     .logo {
-        width: 120px;
+        width: 125px;
     }
 
     .menu-btn {
         display: block;
+        order: 3;
         z-index: 1002;
+    }
+
+    .auth-buttons {
+        display: none;
     }
 
     .nav-links {
         position: absolute;
-        top: 68px;
+        top: 70px;
         left: 0;
         width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
+        display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -156,12 +190,12 @@
         max-height: 0;
         overflow: hidden;
         visibility: hidden;
-        transition: max-height 0.3s ease, padding 0.3s ease;
         border-bottom: 1px solid #E5EAF0;
+        transition: max-height 0.3s ease, padding 0.3s ease;
     }
 
     .nav-links.active {
-        max-height: 350px;
+        max-height: 500px;
         padding: 12px 6%;
         visibility: visible;
     }
@@ -170,14 +204,46 @@
         width: 100%;
     }
 
-    .nav-links a {
+    .nav-links > li:not(.mobile-auth) a {
         display: block;
         padding: 14px 0;
-        color: #334155;
         border-bottom: 1px solid #E5EAF0;
+        font-size: 14px;
     }
 
-    .auth-buttons {
-        display: none;
+    .mobile-auth {
+        display: block;
+    }
+
+    .mobile-auth a {
+        display: block;
+        text-align: center;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 7px;
+        font-weight: 600;
+    }
+
+    .mobile-auth .mobile-login {
+        color: #0F766E;
+        border: 1px solid #0F766E;
+    }
+
+    .mobile-auth .mobile-signup {
+        background: #0F766E;
+        color: #FFFFFF;
+        border: 1px solid #0F766E;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .logo {
+        width: 110px;
     }
 }
